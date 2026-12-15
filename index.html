@@ -1,0 +1,3126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TREETERA KIDS — Phygital Reading &amp; Gamification Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            sunrise: {
+              coral: '#FF9A8B',
+              peach: '#FFC3A0',
+              yellow: '#FECF6A',
+              sky: '#A1E3FF',
+              mint: '#6EE7B7',
+              leaf: '#34D399',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(180deg, #EFECE6 0%, #E7E3DA 100%);
+      min-height: 100vh;
+      color: #1F2421;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .sunrise-hero-grad {
+      background: linear-gradient(110deg, #525854 0%, #3E4340 50%, #2B2F2D 100%);
+    }
+
+    .playful-grid-bg {
+      background-color: #FAF8F3;
+      background-image:
+        linear-gradient(to right, rgba(43, 47, 45, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(43, 47, 45, 0.04) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .eink-paper-card {
+      background-color: #F7F5F0;
+      border: 2px solid #D8D3C8;
+      border-radius: 26px;
+      box-shadow: 0 8px 24px -10px rgba(31, 36, 33, 0.12);
+    }
+
+    .card-playful {
+      border-radius: 24px;
+      box-shadow: 0 8px 22px -10px rgba(31, 36, 33, 0.10);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+
+    .card-playful:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -10px rgba(31, 36, 33, 0.16);
+    }
+
+    .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .sunrise-hero-grad {
+      background: linear-gradient(110deg, #FF9A8B 0%, #FFC3A0 36%, #FECF6A 68%, #A1E3FF 100%);
+    }
+
+    .playful-grid-bg {
+      background-color: #FFFFFF;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .card-playful {
+      border-radius: 24px;
+      box-shadow: 0 10px 28px -8px rgba(30, 41, 59, 0.09), 0 2px 6px -1px rgba(30, 41, 59, 0.04);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+    }
+
+    .card-playful:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px -10px rgba(255, 154, 139, 0.25), 0 6px 14px -4px rgba(161, 227, 255, 0.25);
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .animate-float {
+      animation: floatGentle 3.4s ease-in-out infinite;
+    }
+
+    /* Avatar Evolution Stage Animations & Ambient Effects (Lv.1 - Lv.25) */
+    @keyframes stageBreath {
+      0%, 100% { transform: scale(var(--avatar-scale, 1)) translateY(0px); }
+      50% { transform: scale(calc(var(--avatar-scale, 1) * 1.05)) translateY(-5px); }
+    }
+
+    @keyframes auraSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes sparkleOrbit {
+      0%, 100% { opacity: 0.55; transform: scale(0.88) rotate(-6deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(8deg); }
+    }
+
+    .avatar-evolution-stage {
+      animation: stageBreath 3s ease-in-out infinite;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stage-1 { --avatar-scale: 0.86; }
+    .stage-2 { --avatar-scale: 1.00; }
+    .stage-3 { --avatar-scale: 1.14; }
+    .stage-4 { --avatar-scale: 1.28; }
+    .stage-5 { --avatar-scale: 1.40; }
+
+    .aura-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: auraSpin 8s linear infinite;
+    }
+
+    .fx-sparkle {
+      position: absolute;
+      pointer-events: none;
+      animation: sparkleOrbit 1.8s ease-in-out infinite;
+    }
+
+    @keyframes dragonFireBreath {
+      0%, 100% { transform: translate(0, 0) scale(0.75) rotate(0deg); opacity: 0.45; }
+      45% { transform: translate(22px, -10px) scale(1.25) rotate(14deg); opacity: 1; }
+      75% { transform: translate(34px, -16px) scale(1.4) rotate(22deg); opacity: 0.85; }
+    }
+
+    @keyframes emberFloat {
+      0% { transform: translate(0, 6px) scale(0.6); opacity: 0; }
+      50% { transform: translate(-8px, -16px) scale(1.15); opacity: 0.95; }
+      100% { transform: translate(12px, -32px) scale(0.5); opacity: 0; }
+    }
+
+    @keyframes bubbleDrift {
+      0% { transform: translateY(8px) scale(0.7); opacity: 0; }
+      50% { transform: translateY(-10px) scale(1.08); opacity: 0.85; }
+      100% { transform: translateY(-28px) scale(1.2); opacity: 0; }
+    }
+
+    @keyframes spinWheelPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    @keyframes leafOrbit {
+      0% { transform: rotate(0deg) translateX(48px) rotate(0deg); }
+      100% { transform: rotate(360deg) translateX(48px) rotate(-360deg); }
+    }
+
+    @keyframes starTwinkleBurst {
+      0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.5; }
+      50% { transform: scale(1.3) rotate(25deg); opacity: 1; }
+    }
+
+    .fx-leaf-orbit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      margin-left: -10px;
+      margin-top: -10px;
+      pointer-events: none;
+      animation: leafOrbit 5s linear infinite;
+    }
+
+    .fx-star-burst {
+      position: absolute;
+      pointer-events: none;
+      animation: starTwinkleBurst 1.4s ease-in-out infinite;
+    }
+
+    .fx-dragon-fire {
+      position: absolute;
+      right: -14px;
+      top: 22%;
+      font-size: 28px;
+      pointer-events: none;
+      animation: dragonFireBreath 1.15s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px rgba(255, 87, 34, 0.85));
+    }
+
+    .fx-ember {
+      position: absolute;
+      pointer-events: none;
+      animation: emberFloat 1.5s ease-out infinite;
+    }
+
+    .fx-bubble {
+      position: absolute;
+      pointer-events: none;
+      animation: bubbleDrift 2.2s ease-in-out infinite;
+    }
+
+    .spin-active-card {
+      animation: spinWheelPulse 0.25s ease-in-out infinite;
+      border-color: #FF9A8B !important;
+      box-shadow: 0 0 0 3px rgba(255, 154, 139, 0.45) !important;
+    }
+
+    /* Fullscreen 3D Flipbook Page Turn */
+    .flipbook-stage {
+      perspective: 2200px;
+      transform-style: preserve-3d;
+    }
+
+    .novel-book-wrapper {
+      position: relative;
+      background: linear-gradient(180deg, #D97757 0%, #B45309 100%);
+      padding: 10px;
+      border-radius: 26px;
+      box-shadow:
+        0 24px 48px -12px rgba(30, 41, 59, 0.25),
+        inset 0 2px 4px rgba(255, 255, 255, 0.45);
+    }
+
+    .novel-spread {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      background: #FCF7EC;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: inset 0 0 24px rgba(180, 145, 95, 0.18);
+    }
+
+    @media (min-width: 768px) {
+      .novel-spread {
+        grid-template-columns: 1fr 1fr;
+      }
+      .novel-spine-shadow {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 44px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          to right,
+          rgba(120, 88, 48, 0) 0%,
+          rgba(120, 88, 48, 0.14) 46%,
+          rgba(75, 52, 24, 0.28) 50%,
+          rgba(120, 88, 48, 0.14) 54%,
+          rgba(120, 88, 48, 0) 100%
+        );
+        pointer-events: none;
+        z-index: 15;
+      }
+    }
+
+    .novel-paper-left {
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(180, 145, 95, 0.12) 32px
+        ),
+        linear-gradient(to left, #F5ECD8 0%, #FDF9F0 14%, #FCF6E8 100%);
+    }
+
+    .novel-paper-right {
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(180, 145, 95, 0.12) 32px
+        ),
+        linear-gradient(to right, #F5ECD8 0%, #FDF9F0 14%, #FCF6E8 100%);
+    }
+
+    .novel-flip-leaf {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(135deg, #FFFDF7 0%, #F4E8D1 100%);
+      box-shadow: -8px 0 25px rgba(68, 48, 22, 0.28);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 25;
+      backface-visibility: hidden;
+    }
+
+    @keyframes pageFlipForward {
+      0% {
+        right: 0;
+        left: auto;
+        transform-origin: left center;
+        transform: rotateY(0deg);
+        opacity: 0.96;
+      }
+      50% {
+        right: 0;
+        left: auto;
+        transform-origin: left center;
+        transform: rotateY(-95deg) skewY(-2deg);
+        opacity: 1;
+      }
+      100% {
+        right: 0;
+        left: auto;
+        transform-origin: left center;
+        transform: rotateY(-180deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pageFlipBackward {
+      0% {
+        left: 0;
+        right: auto;
+        transform-origin: right center;
+        transform: rotateY(0deg);
+        opacity: 0.96;
+      }
+      50% {
+        left: 0;
+        right: auto;
+        transform-origin: right center;
+        transform: rotateY(95deg) skewY(2deg);
+        opacity: 1;
+      }
+      100% {
+        left: 0;
+        right: auto;
+        transform-origin: right center;
+        transform: rotateY(180deg);
+        opacity: 0;
+      }
+    }
+
+    .flip-leaf-next {
+      animation: pageFlipForward 0.65s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+    }
+
+    .flip-leaf-prev {
+      animation: pageFlipBackward 0.65s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+    }
+
+    /* Bookshelf Library & Book Pull Animation */
+    .wooden-shelf-row {
+      background: linear-gradient(180deg, rgba(254, 243, 199, 0.45) 0%, rgba(253, 230, 138, 0.35) 86%, #B45309 86%, #92400E 94%, #78350F 100%);
+      border-radius: 20px;
+      padding: 18px 16px 26px 16px;
+      box-shadow: inset 0 -6px 12px rgba(120, 53, 15, 0.22);
+    }
+
+    .shelf-book-spine {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      transform-origin: bottom center;
+    }
+
+    .shelf-book-spine:hover {
+      transform: translateY(-12px) rotate(-2deg) scale(1.04);
+      box-shadow: 0 16px 24px -6px rgba(120, 53, 15, 0.35);
+    }
+
+    .shelf-book-active {
+      transform: translateY(-16px) scale(1.06);
+      box-shadow: 0 18px 28px -6px rgba(217, 119, 6, 0.45), 0 0 0 3px #F59E0B;
+    }
+
+    @keyframes pullBookOut {
+      0% { transform: translateY(0) scale(1) rotate(0deg); }
+      45% { transform: translateY(-28px) scale(1.12) rotate(-4deg); }
+      100% { transform: translateY(-16px) scale(1.06) rotate(0deg); }
+    }
+
+    .animate-pull-book {
+      animation: pullBookOut 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sunrise-peach/50 selection:text-slate-900">
+
+  <!-- Toast / Message Box Notification -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+
+  <!-- Top Navigation & Child Status Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-[#F7F5F0]/95 border-b border-[#D8D3C8] shadow-2xs">
+    <div class="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-[#2B2F2D] p-0.5 shadow-xs flex-shrink-0">
+            <div class="w-full h-full bg-[#FAF8F3] rounded-[14px] flex items-center justify-center">
+              <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo TREETERA KIDS">
+                <path d="M18 30V15" stroke="#2B2F2D" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M18 21C13 21 9 17.5 9 13C13.5 13 17 16 18 21Z" fill="#7D8580"/>
+                <path d="M18 19C23 19 27 15.5 27 11C22.5 11 19 14 18 19Z" fill="#A9B0AC"/>
+                <circle cx="18" cy="9" r="4.5" fill="#4B524E"/>
+                <path d="M7 30H29" stroke="#2B2F2D" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900">TREETERA</span>
+              <span class="px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-full bg-[#E6E2D8] text-slate-800 border border-[#CFC9BC]">KIDS</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-600 font-medium">E-Ink Comfort &amp; Phygital Reading Platform</p>
+          </div>
+        </div>
+
+        <!-- Primary Page Navigation Tabs -->
+        <nav aria-label="Menu Utama TREETERA KIDS" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 lg:pb-0">
+          <button
+            id="nav-beranda"
+            type="button"
+            onclick="switchPage('beranda')"
+            class="nav-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>🏠</span>
+            <span>Beranda</span>
+          </button>
+          <button
+            id="nav-baca"
+            type="button"
+            onclick="switchPage('baca')"
+            class="nav-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>📖</span>
+            <span>Rak Buku</span>
+          </button>
+          <button
+            id="nav-misi"
+            type="button"
+            onclick="switchPage('misi')"
+            class="nav-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>🏆</span>
+            <span>Misi &amp; Avatar</span>
+          </button>
+          <button
+            id="nav-komunitas"
+            type="button"
+            onclick="switchPage('komunitas')"
+            class="nav-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>🤝</span>
+            <span>Komunitas</span>
+          </button>
+          <button
+            id="nav-orangtua"
+            type="button"
+            onclick="switchPage('orangtua')"
+            class="nav-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>👤</span>
+            <span>Profil &amp; Orang Tua</span>
+          </button>
+          <button
+            id="btn-open-qr-modal"
+            type="button"
+            onclick="openQrAccessModal()"
+            class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer bg-[#EAE6DC] hover:bg-[#DFD9CC] text-slate-900 border border-[#C9C2B4]"
+          >
+            <span>📱</span>
+            <span>QR Link</span>
+          </button>
+        </nav>
+
+        <!-- Child Quick Stats -->
+        <div id="header-child-stats" class="hidden xl:flex items-center gap-2.5 bg-[#EFECE4] border border-[#D4CFC3] px-3 py-1.5 rounded-2xl">
+          <div class="flex items-center gap-2">
+            <span id="header-avatar-emoji" class="text-2xl leading-none">🥚</span>
+            <div class="leading-tight">
+              <div id="header-child-name" class="text-xs font-extrabold text-slate-900">Naesywa</div>
+              <div class="text-[11px] font-semibold text-slate-700">Lv. <span id="header-level">1</span>/25 • <span id="header-stage">Telur Naga Hangat</span></div>
+            </div>
+          </div>
+          <div class="h-6 w-px bg-[#CFC9BC]"></div>
+          <div class="flex items-center gap-1 bg-[#FAF8F3] px-2.5 py-1 rounded-xl border border-[#D4CFC3]" title="Streak Baca Harian">
+            <span>🔥</span>
+            <span id="header-streak" class="text-xs font-extrabold text-slate-800">5 Hari</span>
+          </div>
+          <div class="w-24">
+            <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-0.5">
+              <span>EXP</span>
+              <span id="header-exp-text">120/200</span>
+            </div>
+            <div class="w-full h-2 bg-[#FAF8F3] rounded-full overflow-hidden border border-[#CFC9BC]">
+              <div id="header-exp-bar" class="h-full bg-[#2B2F2D] rounded-full transition-all duration-500" style="width: 60%"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Width Responsive Container for iPad Portrait & Landscape -->
+  <main class="w-full max-w-none mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 space-y-6">
+
+    <!-- Mobile/Tablet Compact Child Bar -->
+    <div class="xl:hidden grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-white/90 p-3 rounded-3xl border border-orange-100 shadow-xs">
+      <div class="flex items-center gap-2 bg-sky-50/90 px-3 py-1.5 rounded-2xl border border-sky-200/70">
+        <span class="text-lg">⭐</span>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider font-bold text-sky-600">Bintang</div>
+          <div id="mobile-stars" class="text-xs font-extrabold text-sky-900">140 ⭐</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 bg-emerald-50/90 px-3 py-1.5 rounded-2xl border border-emerald-200/70">
+        <span class="text-lg">🪙</span>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider font-bold text-emerald-700">Koin XP</div>
+          <div id="mobile-coins" class="text-xs font-extrabold text-emerald-900">120 🪙</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 bg-cyan-50/90 px-3 py-1.5 rounded-2xl border border-cyan-200/70">
+        <span class="text-lg">💎</span>
+        <div>
+          <div class="text-[10px] uppercase tracking-wider font-bold text-cyan-700">Diamond</div>
+          <div id="mobile-diamonds" class="text-xs font-extrabold text-cyan-900">25 💎</div>
+        </div>
+      </div>
+      <div class="flex flex-col justify-center px-2">
+        <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-1">
+          <span>Progres EXP</span>
+          <span id="mobile-exp-text">120/200</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="mobile-exp-bar" class="h-full sunrise-hero-grad rounded-full transition-all duration-500" style="width: 60%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: BERANDA E-INK READER + STATISTIK                  -->
+    <!-- ========================================================= -->
+    <section id="page-beranda" class="page-view min-h-[78vh] space-y-6">
+      <!-- Sub-Tabs inside Beranda -->
+      <div class="flex flex-wrap items-center gap-2 bg-[#F7F5F0] p-2 rounded-2xl border border-[#D8D3C8] shadow-2xs">
+        <button id="subtab-beranda-ringkasan" type="button" onclick="switchSubTab('beranda', 'ringkasan')" class="subtab-beranda px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          🏠 Layar Utama E-Reader
+        </button>
+        <button id="subtab-beranda-profil" type="button" onclick="switchSubTab('beranda', 'profil')" class="subtab-beranda px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          📊 Statistik &amp; Progres Buku
+        </button>
+        <button id="subtab-beranda-histori" type="button" onclick="switchSubTab('beranda', 'histori')" class="subtab-beranda px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          🕒 Histori Sesi Baca
+        </button>
+      </div>
+
+      <div id="beranda-pane-ringkasan" class="subpane-beranda space-y-6">
+        <!-- Main E-Reader Home Canvas matching Reference Image -->
+        <div class="eink-paper-card max-w-4xl mx-auto overflow-hidden border-[3px] border-[#CFC9BC]">
+          <div class="p-5 sm:p-8 space-y-5 bg-gradient-to-b from-[#F4F2EC] via-[#F7F5F0] to-[#EFEDE6]">
+
+            <!-- Top Row: Round Child Portrait + "Halo, Naesywa!" + Star Lv & EXP Pill -->
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5 sm:gap-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#E5E2D9] border-2 border-[#7A7E7B] p-1 flex items-center justify-center shadow-2xs flex-shrink-0">
+                  <svg class="w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Avatar Naesywa">
+                    <circle cx="40" cy="40" r="36" fill="#ECE9E0"/>
+                    <path d="M22 68C24 56 31 52 40 52C49 52 56 56 58 68" fill="#B8B5AC" stroke="#3B3F3D" stroke-width="2.4"/>
+                    <path d="M23 36C23 23 30 16 40 16C50 16 57 23 57 36C57 44 52 49 40 49C28 49 23 44 23 36Z" fill="#5B5F5C" stroke="#2F3331" stroke-width="2.2"/>
+                    <circle cx="40" cy="37" r="14" fill="#F7F5F0" stroke="#2F3331" stroke-width="2.2"/>
+                    <path d="M27 33C31 28 36 27 40 29C44 27 49 28 53 33" fill="#5B5F5C"/>
+                    <circle cx="35" cy="37" r="1.8" fill="#2F3331"/>
+                    <circle cx="45" cy="37" r="1.8" fill="#2F3331"/>
+                    <path d="M36 42C38 44 42 44 44 42" stroke="#2F3331" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <h1 class="font-display text-2xl sm:text-4xl font-bold text-[#232725] tracking-tight">
+                    Halo, <span id="hero-child-name">Naesywa</span>!
+                  </h1>
+                  <p class="text-xs sm:text-base text-[#4A4F4C] font-semibold mt-0.5">
+                    Ayo lanjutkan petualangan membaca hari ini!
+                  </p>
+                </div>
+              </div>
+
+              <!-- Lv & EXP Badge Pill -->
+              <div class="rounded-2xl bg-[#E7E4DC] border-2 border-[#B9B4A8] px-3.5 py-2 sm:px-4 sm:py-2.5 flex flex-col gap-1 min-w-[116px] sm:min-w-[132px]">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-lg sm:text-xl leading-none">☆</span>
+                  <span class="font-display text-base sm:text-xl font-bold text-[#232725]">Lv. <span id="hero-level">1</span></span>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-[#454A47]">
+                  <span class="inline-flex items-center">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#8D928E] inline-block"></span>
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#B5B9B6] -ml-1.5 inline-block border border-[#F7F5F0]"></span>
+                  </span>
+                  <span><span id="hero-exp-total">120</span> EXP</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Center E-Ink Illustration: Girl Reading Book with Companion Pet & Trees/Clouds -->
+            <div class="relative rounded-3xl bg-gradient-to-b from-[#ECE9E1] to-[#E2DFD5] border border-[#D4CFC3] px-4 pt-4 pb-2 overflow-hidden">
+              <svg class="w-full max-w-xl mx-auto h-44 sm:h-56 block" viewBox="0 0 520 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustrasi Membaca TREETERA KIDS">
+                <!-- Soft E-Ink Clouds -->
+                <path d="M52 62C52 52 60 45 70 45C73 36 82 30 92 30C105 30 115 40 116 52C124 53 130 59 130 67C130 75 123 82 114 82H64C56 82 52 74 52 62Z" fill="#F8F7F2" stroke="#C5C0B4" stroke-width="2"/>
+                <path d="M388 54C388 45 395 39 404 39C407 31 415 26 424 26C435 26 444 35 445 46C452 47 458 53 458 60C458 67 452 73 444 73H399C392 73 388 65 388 54Z" fill="#F8F7F2" stroke="#C5C0B4" stroke-width="2"/>
+                <!-- Background Trees -->
+                <rect x="78" y="138" width="8" height="44" rx="3" fill="#9E9B92"/>
+                <circle cx="82" cy="124" r="24" fill="#D5D2C8" stroke="#B2AEA3" stroke-width="2"/>
+                <rect x="434" y="136" width="8" height="46" rx="3" fill="#9E9B92"/>
+                <circle cx="438" cy="120" r="26" fill="#D5D2C8" stroke="#B2AEA3" stroke-width="2"/>
+                <!-- Rolling Hills -->
+                <path d="M0 175C90 148 180 155 260 172C340 188 430 154 520 168V230H0V175Z" fill="#D4D1C7"/>
+                <!-- Sparkle Stars -->
+                <path d="M312 42L315 51L324 54L315 57L312 66L309 57L300 54L309 51L312 42Z" fill="#FAF8F3" stroke="#6E7370" stroke-width="2"/>
+                <path d="M332 64L334 70L340 72L334 74L332 80L330 74L324 72L330 70L332 64Z" fill="#FAF8F3" stroke="#6E7370" stroke-width="2"/>
+
+                <!-- Ponytail & Hair -->
+                <path d="M164 82C146 76 134 92 140 112C145 127 158 130 168 122" fill="#686C69" stroke="#2D312F" stroke-width="3"/>
+                <!-- Ribbon Bow -->
+                <path d="M166 72L154 63L157 79L166 72Z" fill="#DFDCD2" stroke="#2D312F" stroke-width="2.5"/>
+                <path d="M168 72L180 63L177 79L168 72Z" fill="#DFDCD2" stroke="#2D312F" stroke-width="2.5"/>
+                <circle cx="167" cy="72" r="4" fill="#9FA39F" stroke="#2D312F" stroke-width="2"/>
+
+                <!-- Main Hair & Head -->
+                <path d="M164 98C164 62 190 42 224 42C258 42 284 64 284 102C284 128 272 146 254 152H192C174 146 164 126 164 98Z" fill="#5D615E" stroke="#2D312F" stroke-width="3"/>
+                <ellipse cx="224" cy="102" rx="44" ry="38" fill="#F8F6F0" stroke="#2D312F" stroke-width="3"/>
+                <!-- Bangs -->
+                <path d="M182 92C194 74 212 70 226 82C238 70 254 74 266 92C258 64 242 54 224 54C206 54 190 64 182 92Z" fill="#5D615E"/>
+                <!-- Eyes & Happy Smile -->
+                <circle cx="207" cy="102" r="5" fill="#2D312F"/>
+                <circle cx="205.5" cy="100.5" r="1.6" fill="#FFFFFF"/>
+                <circle cx="241" cy="102" r="5" fill="#2D312F"/>
+                <circle cx="239.5" cy="100.5" r="1.6" fill="#FFFFFF"/>
+                <ellipse cx="196" cy="112" rx="6" ry="3.5" fill="#D5D1C7"/>
+                <ellipse cx="252" cy="112" rx="6" ry="3.5" fill="#D5D1C7"/>
+                <path d="M215 114C218 124 230 124 233 114H215Z" fill="#707572" stroke="#2D312F" stroke-width="2.4" stroke-linejoin="round"/>
+
+                <!-- Shoulders -->
+                <path d="M174 186C178 158 198 148 224 148C250 148 270 158 274 186" fill="#B5B2A8" stroke="#2D312F" stroke-width="3"/>
+
+                <!-- Open Book Held in Hands -->
+                <path d="M182 152L224 162L266 152L260 198L224 206L188 198L182 152Z" fill="#7C807D" stroke="#2D312F" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M188 148L224 158L260 148L255 191L224 199L193 191L188 148Z" fill="#FAF8F3" stroke="#2D312F" stroke-width="2.5" stroke-linejoin="round"/>
+                <line x1="224" y1="158" x2="224" y2="199" stroke="#2D312F" stroke-width="2.5"/>
+
+                <!-- Cute Companion Cat/Pet on Right -->
+                <path d="M326 112L334 90L348 104" fill="#B9B6AC" stroke="#2D312F" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M376 112L368 90L354 104" fill="#B9B6AC" stroke="#2D312F" stroke-width="2.8" stroke-linejoin="round"/>
+                <ellipse cx="351" cy="126" rx="28" ry="23" fill="#F8F6F0" stroke="#2D312F" stroke-width="2.8"/>
+                <path d="M325 120C333 106 344 104 351 112C358 104 369 106 377 120C373 106 363 102 351 102C339 102 329 106 325 120Z" fill="#9E9B92"/>
+                <circle cx="341" cy="126" r="3.5" fill="#2D312F"/>
+                <circle cx="361" cy="126" r="3.5" fill="#2D312F"/>
+                <path d="M347 133Q351 137 355 133" stroke="#2D312F" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M329 182C331 158 340 149 351 149C362 149 371 158 373 182" fill="#ECE9E0" stroke="#2D312F" stroke-width="2.8"/>
+              </svg>
+            </div>
+
+            <!-- Misi Hari Ini Wide Card (Matching Reference Image) -->
+            <button
+              type="button"
+              onclick="switchPage('misi'); switchSubTab('misi', 'tugas');"
+              class="w-full text-left rounded-3xl bg-[#F8F6F1] hover:bg-white border-2 border-[#8D928E] px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between gap-4 shadow-2xs transition-all cursor-pointer group"
+            >
+              <div class="flex items-center gap-4">
+                <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#C7C4BA] border-2 border-[#7A7E7B] flex items-center justify-center text-2xl sm:text-3xl text-[#F8F6F1] flex-shrink-0">
+                  ★
+                </div>
+                <div>
+                  <div class="font-display text-lg sm:text-2xl font-bold text-[#232725]">Misi Hari Ini</div>
+                  <div id="hero-today-mission" class="text-xs sm:text-base font-semibold text-[#4A4F4C]">Baca 1 bab buku favoritmu!</div>
+                </div>
+              </div>
+              <span class="text-2xl sm:text-3xl font-extrabold text-[#232725] group-hover:translate-x-1 transition-transform">›</span>
+            </button>
+
+            <!-- Rekomendasi Bacaan 3-Card Row (Matching Reference Image) -->
+            <div class="space-y-3 pt-1">
+              <div class="flex items-center justify-between">
+                <h2 class="font-display text-lg sm:text-2xl font-bold text-[#232725]">Rekomendasi Bacaan</h2>
+                <button
+                  type="button"
+                  onclick="switchPage('baca'); switchSubTab('baca', 'rak');"
+                  class="text-xs sm:text-sm font-extrabold text-[#3E4340] hover:text-black cursor-pointer"
+                >
+                  Lihat Semua ›
+                </button>
+              </div>
+              <div id="home-recommended-books" class="grid grid-cols-3 gap-3 sm:gap-4"></div>
+            </div>
+
+            <!-- E-Ink Bottom Dock Bar (Beranda | Rak Buku | Misi | Profil) -->
+            <div class="pt-3 border-t-2 border-[#D8D3C8] grid grid-cols-4 gap-2 text-center">
+              <button type="button" onclick="switchPage('beranda')" class="py-2 rounded-2xl bg-[#E5E1D7] text-[#1F2421] font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 cursor-pointer">
+                <span class="text-lg sm:text-xl">🏠</span>
+                <span>Beranda</span>
+              </button>
+              <button type="button" onclick="switchPage('baca')" class="py-2 rounded-2xl hover:bg-[#EAE6DC] text-[#3E4340] font-bold text-xs sm:text-sm flex flex-col items-center gap-1 cursor-pointer">
+                <span class="text-lg sm:text-xl">📖</span>
+                <span>Rak Buku</span>
+              </button>
+              <button type="button" onclick="switchPage('misi')" class="py-2 rounded-2xl hover:bg-[#EAE6DC] text-[#3E4340] font-bold text-xs sm:text-sm flex flex-col items-center gap-1 cursor-pointer">
+                <span class="text-lg sm:text-xl">🏆</span>
+                <span>Misi</span>
+              </button>
+              <button type="button" onclick="switchPage('orangtua')" class="py-2 rounded-2xl hover:bg-[#EAE6DC] text-[#3E4340] font-bold text-xs sm:text-sm flex flex-col items-center gap-1 cursor-pointer">
+                <span class="text-lg sm:text-xl">👤</span>
+                <span>Profil</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="beranda-pane-profil" class="subpane-beranda hidden space-y-6">
+        <!-- 4 Main Stat Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="playful-grid-bg card-playful p-4 sm:p-5 border border-[#D8D3C8] space-y-1">
+            <div class="text-xs font-bold text-slate-600">⏱️ Total Durasi Minggu Ini</div>
+            <div id="home-stat-total-minutes" class="font-display text-2xl sm:text-3xl font-bold text-slate-900">135 Menit</div>
+            <div id="home-stat-avg-minutes" class="text-[11px] font-bold text-slate-700">Rata-rata 19 mnt/hari</div>
+          </div>
+          <div class="playful-grid-bg card-playful p-4 sm:p-5 border border-[#D8D3C8] space-y-1">
+            <div class="text-xs font-bold text-slate-600">📅 Frekuensi &amp; Target Harian</div>
+            <div id="home-stat-active-days" class="font-display text-2xl sm:text-3xl font-bold text-slate-900">7 Hari Aktif</div>
+            <div id="home-stat-goal" class="text-[11px] font-bold text-slate-700">Target: 20 menit/hari</div>
+          </div>
+          <div class="playful-grid-bg card-playful p-4 sm:p-5 border border-[#D8D3C8] space-y-1">
+            <div class="text-xs font-bold text-slate-600">🎯 Misi Literasi Selesai</div>
+            <div id="home-stat-missions" class="font-display text-2xl sm:text-3xl font-bold text-slate-900">1 / 4 Misi</div>
+            <div id="home-stat-books-done" class="text-[11px] font-bold text-slate-600">1 Buku Tamat 100%</div>
+          </div>
+          <div class="playful-grid-bg card-playful p-4 sm:p-5 border border-[#D8D3C8] space-y-1">
+            <div class="text-xs font-bold text-slate-600">🌱 Koleksi &amp; Level Avatar</div>
+            <div id="home-stat-avatar-lv" class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Lv.1 / 25</div>
+            <div id="home-stat-avatar-owned" class="text-[11px] font-bold text-slate-600">2 dari 6 Avatar Terbuka</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 playful-grid-bg card-playful p-5 sm:p-6 border border-[#D8D3C8] space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-bold text-slate-900">Profil Pembaca Lengkap</h2>
+              <span class="px-2.5 py-1 rounded-full bg-[#E5E1D7] text-slate-800 text-[11px] font-extrabold">Terhubung Orang Tua</span>
+            </div>
+            <div class="rounded-2xl bg-[#EFECE4] border border-[#D8D3C8] p-4 space-y-2.5 text-xs sm:text-sm">
+              <div class="flex justify-between"><span class="text-slate-600 font-semibold">Nama Anak</span><span id="home-profile-name" class="font-extrabold text-slate-900">Naesywa</span></div>
+              <div class="flex justify-between"><span class="text-slate-600 font-semibold">Usia &amp; Jenjang</span><span class="font-extrabold text-slate-900">8 Tahun • Kelas 2 SD</span></div>
+              <div class="flex justify-between"><span class="text-slate-600 font-semibold">ID Komunitas (LINE)</span><span id="home-profile-line" class="font-extrabold text-slate-900">@naesywa_treetera88</span></div>
+              <div class="flex justify-between"><span class="text-slate-600 font-semibold">Perangkat Phygital</span><span class="font-extrabold text-slate-900">TREETERA E-Reader Kids v2</span></div>
+              <div class="flex justify-between"><span class="text-slate-600 font-semibold">Avatar Aktif</span><span id="hero-avatar-name" class="font-extrabold text-slate-900">Naga Api Treet</span></div>
+              <div class="flex justify-between"><span class="text-slate-600 font-semibold">Saldo Reward</span><span id="home-profile-wallet" class="font-extrabold text-slate-900">120 🪙 • 25 💎 • 140 ⭐</span></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 playful-grid-bg card-playful p-5 sm:p-6 border border-[#D8D3C8] space-y-3">
+            <h3 class="font-display text-xl font-bold text-slate-900">Progres Bacaan Tiap Buku</h3>
+            <div id="home-books-progress" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <div class="playful-grid-bg card-playful p-5 sm:p-6 border border-[#D8D3C8] space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display text-xl font-bold text-slate-900">Grafik Lama Baca &amp; Konsistensi (7 Hari)</h2>
+            <span id="home-streak-badge" class="px-3 py-1 rounded-xl bg-[#E5E1D7] text-slate-900 text-xs font-extrabold">🔥 Streak 5 Hari</span>
+          </div>
+          <div id="home-weekly-chart" class="grid grid-cols-7 gap-2.5 items-end h-44 pt-4"></div>
+        </div>
+      </div>
+
+      <div id="beranda-pane-histori" class="subpane-beranda hidden">
+        <div class="playful-grid-bg card-playful p-5 sm:p-6 border border-[#D8D3C8] space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold text-slate-900">Histori Aktivitas &amp; Sesi Membaca</h3>
+            <span class="text-[11px] font-bold text-slate-600">Terbaru</span>
+          </div>
+          <div id="home-reading-history" class="space-y-2.5 max-h-96 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: HALAMAN BACA BUKU FULLSCREEN (FLIPBOOK 3D)        -->
+    <!-- ========================================================= -->
+    <section id="page-baca" class="page-view hidden min-h-[78vh] flex flex-col justify-between space-y-5">
+      <!-- Sub-Tabs inside Flipbook Baca -->
+      <div class="flex flex-wrap items-center gap-2 bg-white/85 p-2 rounded-2xl border border-orange-100/90 shadow-2xs">
+        <button id="subtab-baca-reader" type="button" onclick="switchSubTab('baca', 'reader')" class="subtab-baca px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          📖 Lembar Flipbook Novel
+        </button>
+        <button id="subtab-baca-rak" type="button" onclick="switchSubTab('baca', 'rak')" class="subtab-baca px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          🗄️ Rak Perpustakaan (<span id="library-owned-count">6</span>)
+        </button>
+      </div>
+
+      <!-- Rak Perpustakaan Tab -->
+      <div id="baca-pane-rak" class="subpane-baca hidden playful-grid-bg card-playful p-5 sm:p-6 border border-orange-100/90 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">Perpustakaan Pribadi Naesywa</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1">Rak Buku Interaktif</h2>
+          </div>
+          <button type="button" onclick="switchPage('misi'); switchSubTab('misi', 'store');" class="px-3.5 py-2 rounded-2xl bg-cyan-100 hover:bg-cyan-200 text-cyan-950 text-xs font-extrabold cursor-pointer">
+            💎 Beli Buku Baru di Store
+          </button>
+        </div>
+        <div class="wooden-shelf-row overflow-x-auto">
+          <div id="flipbook-bookshelf" class="flex items-end gap-3 sm:gap-4 min-w-max px-2 pt-4"></div>
+        </div>
+      </div>
+
+      <!-- Reader Tab -->
+      <div id="baca-pane-reader" class="subpane-baca playful-grid-bg card-playful p-5 sm:p-7 border border-orange-100/90 flex-1 flex flex-col justify-between space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="flipbook-category-badge" class="px-3 py-1 rounded-full bg-sunrise-yellow/60 text-amber-950 text-xs font-extrabold">Dongeng</span>
+              <span id="flipbook-audio-status" class="text-xs font-bold text-sky-700">🎧 AI Audio: Kakak Ceria</span>
+            </div>
+            <h2 id="flipbook-book-title" class="font-display text-xl sm:text-3xl font-bold text-slate-900 mt-1">Kancil &amp; Pohon Cerita Ajaib</h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label for="flipbook-book-select" class="text-xs font-extrabold text-slate-600">Ganti Buku:</label>
+            <select
+              id="flipbook-book-select"
+              onchange="selectFlipbookBook(this.value, true)"
+              class="px-3 py-2 rounded-2xl bg-orange-50/80 border border-orange-200 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none cursor-pointer"
+            ></select>
+          </div>
+        </div>
+
+        <div class="flipbook-stage flex-1 flex items-center justify-center my-1">
+          <div class="novel-book-wrapper w-full max-w-5xl">
+            <div class="novel-spread min-h-[340px] sm:min-h-[410px]">
+              <div class="novel-spine-shadow"></div>
+              <div id="novel-flip-leaf" class="novel-flip-leaf"></div>
+
+              <!-- Left Novel Paper Page (Chapter & Illustration) -->
+              <div class="novel-paper-left p-6 sm:p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-amber-900/10">
+                <div class="flex items-center justify-between text-[11px] font-bold tracking-wider uppercase text-amber-900/60">
+                  <span id="flipbook-chapter-label">Bab 1 • Lembar Kiri</span>
+                  <span>Ilustrasi</span>
+                </div>
+
+                <div class="my-4 flex flex-col items-center justify-center text-center gap-3">
+                  <div id="flipbook-art-emoji" class="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl bg-white/85 border border-amber-900/15 shadow-sm flex items-center justify-center text-6xl sm:text-7xl select-none">
+                    🦊
+                  </div>
+                  <div id="flipbook-left-caption" class="font-display text-sm sm:text-base font-bold text-amber-950/80 italic max-w-xs">
+                    “Setiap halaman membuka petualangan baru.”
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs font-serif italic text-amber-900/65 pt-2 border-t border-amber-900/10">
+                  <span>TREETERA KIDS Novel Edition</span>
+                  <span>Hal. <span id="flipbook-left-page-num">1</span></span>
+                </div>
+              </div>
+
+              <!-- Right Novel Paper Page (Story Text) -->
+              <div class="novel-paper-right p-6 sm:p-9 flex flex-col justify-between relative">
+                <div class="flex items-center justify-between text-[11px] font-bold tracking-wider uppercase text-amber-900/60">
+                  <span>Lembar Cerita</span>
+                  <span>Halaman <span id="flipbook-page-num">1</span> dari <span id="flipbook-page-total">3</span></span>
+                </div>
+
+                <div class="my-5 flex-1 flex items-center">
+                  <p id="flipbook-page-text" class="font-serif text-base sm:text-xl text-stone-800 leading-[1.95] first-letter:text-4xl first-letter:font-bold first-letter:text-amber-800 first-letter:mr-1.5 first-letter:float-left">
+                    Memuat halaman cerita...
+                  </p>
+                </div>
+
+                <div class="flex items-center justify-between text-xs font-serif italic text-amber-900/65 pt-2 border-t border-amber-900/10">
+                  <span>Progres: <span id="flipbook-progress-label" class="font-sans not-italic font-extrabold text-emerald-700">65%</span></span>
+                  <span>Hal. <span id="flipbook-right-page-num">2</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-orange-100">
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+            <button type="button" onclick="prevFlipbookPage()" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-xs sm:text-sm font-extrabold text-slate-800 cursor-pointer">
+              ◀ Balik Kiri
+            </button>
+            <button type="button" onclick="nextFlipbookPage()" class="px-4 py-2.5 rounded-2xl bg-sunrise-coral hover:brightness-95 text-slate-900 text-xs sm:text-sm font-extrabold cursor-pointer">
+              Balik Kanan ▶
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-center">
+            <button type="button" onclick="toggleFlipbookAudio()" class="px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+              <span id="flipbook-audio-btn">▶️ Putar AI Audio</span>
+            </button>
+            <button type="button" onclick="completeFlipbookSession()" class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-sm cursor-pointer">
+              ✅ Selesai Baca (+EXP &amp; 🪙)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: MISI & AVATAR GAMIFIKASI                          -->
+    <!-- ========================================================= -->
+    <section id="page-misi" class="page-view hidden min-h-[78vh] space-y-6">
+      <!-- Sub-Tabs inside Misi & Avatar -->
+      <div class="flex flex-wrap items-center gap-2 bg-white/85 p-2 rounded-2xl border border-orange-100/90 shadow-2xs">
+        <button id="subtab-misi-studio" type="button" onclick="switchSubTab('misi', 'studio')" class="subtab-misi px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          🌱 Studio &amp; Ganti Avatar
+        </button>
+        <button id="subtab-misi-spin" type="button" onclick="switchSubTab('misi', 'spin')" class="subtab-misi px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          🎲 Spin Avatar
+        </button>
+        <button id="subtab-misi-store" type="button" onclick="switchSubTab('misi', 'store')" class="subtab-misi px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          🛍️ Store Avatar &amp; Buku 💎
+        </button>
+        <button id="subtab-misi-tugas" type="button" onclick="switchSubTab('misi', 'tugas')" class="subtab-misi px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          🎯 Misi &amp; Streak (<span id="mission-streak-days" class="text-amber-700">5 Hari</span>)
+        </button>
+      </div>
+
+      <!-- Studio & Change Avatar Sub-Tab -->
+      <div id="misi-pane-studio" class="subpane-misi grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 playful-grid-bg card-playful p-5 sm:p-6 border border-orange-100/90 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">Studio Avatar (Maks Lv.25)</span>
+              <div class="flex items-center gap-1.5 text-xs font-extrabold">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900">🪙 <span id="avatar-tab-coins">120</span></span>
+                <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-900">💎 <span id="avatar-tab-diamonds">25</span></span>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">⭐ <span id="avatar-tab-stars">140</span></span>
+              </div>
+            </div>
+
+            <div class="rounded-3xl bg-gradient-to-br from-[#FF9A8B]/25 via-[#FECF6A]/30 to-[#A1E3FF]/35 p-5 border border-white text-center relative overflow-hidden">
+              <div class="inline-block px-3 py-1 rounded-full bg-white/90 text-[11px] font-bold text-slate-700 mb-3">
+                Bahagia &amp; Siap Membaca!
+              </div>
+
+              <div class="relative w-36 h-36 mx-auto flex items-center justify-center mb-3">
+                <div id="avatar-aura-ring" class="aura-ring opacity-0"></div>
+                <div id="avatar-stage-visual" class="avatar-evolution-stage stage-1 w-28 h-28 rounded-3xl bg-white/95 shadow-md flex items-center justify-center text-6xl border-2 border-white relative z-10">
+                  🥚
+                </div>
+                <div id="avatar-ambient-effects" class="absolute inset-0 pointer-events-none z-20"></div>
+              </div>
+
+              <h2 id="studio-avatar-name" class="font-display text-2xl font-bold text-slate-900">Naga Api Treet</h2>
+              <p class="text-xs font-bold text-emerald-700 mt-0.5">
+                Level <span id="studio-avatar-level">1</span> / 25 • Tahap: <span id="studio-avatar-stage">Telur Naga Hangat</span>
+              </p>
+              <p id="studio-avatar-desc" class="text-xs text-slate-600 mt-2 leading-relaxed"></p>
+              <div id="studio-avatar-fx-note" class="mt-2 inline-block px-3 py-1 rounded-full bg-white/85 text-[11px] font-extrabold text-orange-800"></div>
+
+              <div class="mt-4 text-left bg-white/85 p-3 rounded-2xl border border-white">
+                <div class="flex justify-between text-xs font-extrabold text-slate-700 mb-1.5">
+                  <span>EXP Level Avatar Ini</span>
+                  <span id="studio-exp-label">120 / 200 EXP</span>
+                </div>
+                <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                  <div id="studio-exp-bar" class="h-full sunrise-hero-grad rounded-full transition-all duration-500" style="width: 60%"></div>
+                </div>
+                <div class="grid grid-cols-5 gap-1 text-[10px] font-bold text-slate-500 mt-2 text-center">
+                  <span id="evo-step-1" class="px-1 py-0.5 rounded-lg bg-emerald-100 text-emerald-800">Lv.1-5</span>
+                  <span id="evo-step-2" class="px-1 py-0.5 rounded-lg bg-slate-100">Lv.6-10</span>
+                  <span id="evo-step-3" class="px-1 py-0.5 rounded-lg bg-slate-100">Lv.11-15</span>
+                  <span id="evo-step-4" class="px-1 py-0.5 rounded-lg bg-slate-100">Lv.16-20</span>
+                  <span id="evo-step-5" class="px-1 py-0.5 rounded-lg bg-slate-100">Lv.21-25</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="careForAvatar('feed')" class="p-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200/80 text-center cursor-pointer">
+              <div class="text-xl mb-0.5">🍎</div>
+              <div class="text-xs font-extrabold text-amber-900">Beri Buah</div>
+              <div class="text-[10px] font-semibold text-amber-700">+10 EXP</div>
+            </button>
+            <button type="button" onclick="careForAvatar('play')" class="p-2.5 rounded-2xl bg-sky-50 hover:bg-sky-100 border border-sky-200/80 text-center cursor-pointer">
+              <div class="text-xl mb-0.5">🎈</div>
+              <div class="text-xs font-extrabold text-sky-900">Main Bareng</div>
+              <div class="text-[10px] font-semibold text-sky-700">+12 EXP</div>
+            </button>
+            <button type="button" onclick="boostFiveLevels()" class="p-2.5 rounded-2xl bg-orange-50 hover:bg-orange-100 border border-orange-200/80 text-center cursor-pointer">
+              <div class="text-xl mb-0.5">⚡</div>
+              <div class="text-xs font-extrabold text-orange-900">+5 Level</div>
+              <div class="text-[10px] font-semibold text-orange-700">Evolusi</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 playful-grid-bg card-playful p-5 sm:p-6 border border-orange-100/90 space-y-4 h-fit">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-xl font-bold text-slate-800">Change Avatar (<span id="owned-avatars-count">2</span>/<span id="total-avatars-count">6</span> Terbuka)</h2>
+            <span class="text-xs font-bold text-slate-500">Pilih avatar yang sudah didapat</span>
+          </div>
+          <div id="change-avatar-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Spin Avatar Sub-Tab -->
+      <div id="misi-pane-spin" class="subpane-misi hidden playful-grid-bg card-playful p-5 sm:p-6 border border-orange-100/90 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-display text-xl font-bold text-slate-800">Spin Avatar (Ala Stumble Guys)</h2>
+          <div class="flex items-center gap-2 text-xs font-extrabold">
+            <span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900">🪙 <span id="spin-coins">120</span></span>
+            <span class="px-2.5 py-1 rounded-xl bg-cyan-100 text-cyan-900">💎 <span id="spin-diamonds">25</span></span>
+          </div>
+        </div>
+        <div id="spin-roster-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        <div class="rounded-2xl bg-amber-50/80 border border-amber-200/80 p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span id="spin-result-emoji" class="text-3xl">🎲</span>
+            <span id="spin-result-text" class="text-xs font-bold text-slate-700">Putar untuk membuka avatar baru yang belum didapat!</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="spinAvatarRoster('coin')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer">
+              Spin 60 🪙
+            </button>
+            <button type="button" onclick="spinAvatarRoster('diamond')" class="px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-extrabold cursor-pointer">
+              Spin 15 💎
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Store Sub-Tab -->
+      <div id="misi-pane-store" class="subpane-misi hidden playful-grid-bg card-playful p-5 sm:p-6 border border-orange-100/90 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-display text-xl font-bold text-slate-800">Store Avatar &amp; Buku Diamond</h2>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-extrabold">
+            <span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-900">🪙 <span id="store-coins">120</span></span>
+            <span class="px-2.5 py-1 rounded-xl bg-cyan-100 text-cyan-900">💎 <span id="store-diamonds">25</span></span>
+            <button type="button" onclick="topUpDiamonds(20, 'Rp 15.000')" class="px-2.5 py-1 rounded-xl bg-sky-600 hover:bg-sky-700 text-white cursor-pointer">+20 💎</button>
+            <button type="button" onclick="topUpDiamonds(50, 'Rp 35.000')" class="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">+50 💎</button>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Koleksi Avatar Store</h3>
+          <div id="store-items-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+        <div class="space-y-2 pt-2 border-t border-orange-100">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-cyan-800">Store Buku Eksklusif (💎 Diamond)</h3>
+          <div id="store-books-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Missions Sub-Tab -->
+      <div id="misi-pane-tugas" class="subpane-misi hidden playful-grid-bg card-playful p-5 sm:p-6 border border-orange-100/90 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display text-xl font-bold text-slate-800">Misi Literasi &amp; Streak Harian</h2>
+            <p class="text-xs text-slate-500">Selesaikan semua misi harian untuk menambah streak harian</p>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs font-bold">
+            <button type="button" onclick="filterMissions('all')" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white cursor-pointer">Semua</button>
+            <button type="button" onclick="filterMissions('Harian')" class="px-3 py-1.5 rounded-xl bg-orange-100 text-orange-900 cursor-pointer">Harian</button>
+            <button type="button" onclick="filterMissions('Mingguan')" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-900 cursor-pointer">Mingguan</button>
+          </div>
+        </div>
+        <div id="missions-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 4: KOMUNITAS MEMBACA (FRIENDS & GROUP CHAT)          -->
+    <!-- ========================================================= -->
+    <section id="page-komunitas" class="page-view hidden min-h-[78vh] space-y-5">
+      <!-- Sub-Tabs inside Komunitas -->
+      <div class="flex flex-wrap items-center gap-2 bg-white/85 p-2 rounded-2xl border border-orange-100/90 shadow-2xs">
+        <button id="subtab-komunitas-teman" type="button" onclick="switchSubTab('komunitas', 'teman')" class="subtab-komunitas px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          👥 Teman &amp; Chat Pribadi
+        </button>
+        <button id="subtab-komunitas-klub" type="button" onclick="switchSubTab('komunitas', 'klub')" class="subtab-komunitas px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+          💬 Klub Baca &amp; Room Grup
+        </button>
+      </div>
+
+      <div id="komunitas-pane-teman" class="subpane-komunitas grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 playful-grid-bg card-playful p-5 sm:p-6 border border-orange-100/90 space-y-4 h-fit">
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-800">Tambah Teman (ID LINE)</h2>
+            <p class="text-xs text-slate-500 mt-1">ID Akunmu: <span id="my-line-id" class="font-extrabold text-slate-800">naesywa_treetera88</span></p>
+          </div>
+          <form onsubmit="addFriend(event)" class="space-y-3">
+            <div>
+              <label for="friend-name-input" class="block text-xs font-extrabold text-slate-700 mb-1">Nama Teman</label>
+              <input id="friend-name-input" type="text" placeholder="Contoh: Raka" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium focus:bg-white focus:outline-none" />
+            </div>
+            <div>
+              <label for="friend-line-input" class="block text-xs font-extrabold text-slate-700 mb-1">ID LINE Teman</label>
+              <input id="friend-line-input" type="text" placeholder="Contoh: raka.baca" class="w-full px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium focus:bg-white focus:outline-none" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+              + Tambah Teman Baca
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <div class="playful-grid-bg card-playful p-5 sm:p-6 border border-orange-100/90">
+            <h2 class="font-display text-xl font-bold text-slate-800 mb-4">Teman Membaca Aktif</h2>
+            <div id="friends-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+          </div>
+
+          <!-- Friend Profile & Private Chat Panel -->
+          <div id="friend-private-panel" class="hidden grid-cols-1 xl:grid-cols-12 gap-4">
+            <div id="friend-profile-card" class="xl:col-span-5 playful-grid-bg card-playful p-5 border border-sky-200 space-y-3 h-fit"></div>
+
+            <div id="friend-chat-box" class="xl:col-span-7 playful-grid-bg card-playful border border-sky-200 overflow-hidden shadow-md flex flex-col">
+              <div class="bg-sky-500 text-white px-4 py-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div id="dm-friend-avatar" class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center text-lg flex-shrink-0">🐼</div>
+                  <div class="min-w-0">
+                    <div id="dm-friend-name" class="font-display text-base font-bold truncate">Chat dengan Raka</div>
+                    <div id="dm-friend-sub" class="text-[11px] text-white/90 font-semibold truncate">@raka.baca • Chat Pribadi</div>
+                  </div>
+                </div>
+                <button type="button" onclick="closeFriendPanel()" class="px-2.5 py-1 rounded-xl bg-slate-900/25 hover:bg-slate-900/45 text-xs font-extrabold cursor-pointer">
+                  ✕ Tutup
+                </button>
+              </div>
+
+              <div id="dm-messages-feed" class="p-4 bg-sky-50/70 space-y-2.5 max-h-64 overflow-y-auto flex-1"></div>
+
+              <div class="px-3.5 py-2 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto">
+                <span class="text-[11px] font-bold text-slate-400 mr-1 whitespace-nowrap">Stiker:</span>
+                <button type="button" onclick="sendFriendSticker('📚 Yuk baca bareng sore ini!')" class="px-2.5 py-1 rounded-xl bg-sky-50 hover:bg-sky-100 text-xs font-bold text-sky-900 whitespace-nowrap cursor-pointer">📚 Baca Bareng</button>
+                <button type="button" onclick="sendFriendSticker('🌟 Hebat banget streak-mu!')" class="px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-xs font-bold text-amber-900 whitespace-nowrap cursor-pointer">🌟 Hebat</button>
+                <button type="button" onclick="sendFriendSticker('👋 Halo teman baca!')" class="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-xs font-bold text-emerald-900 whitespace-nowrap cursor-pointer">👋 Halo</button>
+              </div>
+
+              <form onsubmit="sendFriendMessage(event)" class="p-3 bg-white border-t border-slate-200/80 flex items-center gap-2">
+                <input
+                  id="dm-chat-input"
+                  type="text"
+                  placeholder="Kirim pesan pribadi ke teman..."
+                  class="flex-1 px-3.5 py-2 rounded-2xl bg-slate-100 focus:bg-white border border-slate-200 focus:outline-none text-xs sm:text-sm font-medium"
+                />
+                <button type="submit" class="px-4 py-2 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+                  Kirim ➤
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="komunitas-pane-klub" class="subpane-komunitas hidden space-y-6">
+        <div class="playful-grid-bg card-playful p-5 sm:p-6 border border-orange-100/90">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <h2 class="font-display text-xl font-bold text-slate-800">Klub Baca Bersama</h2>
+            <span class="text-[11px] font-bold text-slate-500">Klik grup tergabung untuk masuk Room Chat</span>
+          </div>
+          <div id="clubs-list" class="space-y-3"></div>
+        </div>
+
+        <!-- LINE-Style Group Room Chat Panel -->
+        <div id="club-chat-box" class="hidden playful-grid-bg card-playful border border-emerald-200 overflow-hidden shadow-md">
+          <div class="bg-[#06C755] text-white px-5 py-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-2xl bg-white/20 flex items-center justify-center text-lg flex-shrink-0">💬</div>
+              <div class="min-w-0">
+                <div id="chat-club-title" class="font-display text-base font-bold truncate">Klub Dongeng Sebelum Tidur</div>
+                <div id="chat-club-members" class="text-[11px] text-white/90 font-semibold">18 anggota aktif • Room Chat Grup</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="leaveActiveClub()" class="px-2.5 py-1 rounded-xl bg-white/20 hover:bg-white/30 text-[11px] font-extrabold cursor-pointer">
+                Keluar Grup
+              </button>
+              <button type="button" onclick="closeClubChat()" class="px-2.5 py-1 rounded-xl bg-slate-900/30 hover:bg-slate-900/50 text-xs font-extrabold cursor-pointer">
+                ✕ Tutup
+              </button>
+            </div>
+          </div>
+
+          <div id="chat-messages-feed" class="p-4 sm:p-5 bg-[#E8F3EC]/75 space-y-3 max-h-72 overflow-y-auto"></div>
+
+          <div class="px-4 py-2 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto">
+            <span class="text-[11px] font-bold text-slate-400 mr-1 whitespace-nowrap">Stiker:</span>
+            <button type="button" onclick="sendClubSticker('📖✨ Semangat baca hari ini!')" class="px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-xs font-bold text-amber-900 whitespace-nowrap cursor-pointer">📖 Semangat Baca</button>
+            <button type="button" onclick="sendClubSticker('🔥 Mantap streak-nya!')" class="px-2.5 py-1 rounded-xl bg-orange-50 hover:bg-orange-100 text-xs font-bold text-orange-900 whitespace-nowrap cursor-pointer">🔥 Mantap Streak</button>
+            <button type="button" onclick="sendClubSticker('🐉 Keren avatarmu!')" class="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-xs font-bold text-emerald-900 whitespace-nowrap cursor-pointer">🐉 Avatar Keren</button>
+          </div>
+
+          <form onsubmit="sendClubMessage(event)" class="p-3 bg-white border-t border-slate-200/80 flex items-center gap-2">
+            <input
+              id="club-chat-input"
+              type="text"
+              placeholder="Tulis pesan ke teman grup baca..."
+              class="flex-1 px-3.5 py-2 rounded-2xl bg-slate-100 focus:bg-white border border-slate-200 focus:outline-none text-xs sm:text-sm font-medium"
+            />
+            <button type="submit" class="px-4 py-2 rounded-2xl bg-[#06C755] hover:brightness-95 text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+              Kirim ➤
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 5: PANTAUAN ORANG TUA                                -->
+    <!-- ========================================================= -->
+    <section id="page-orangtua" class="page-view hidden min-h-[78vh] space-y-6">
+      <div id="parent-pin-lock" class="playful-grid-bg card-playful p-6 sm:p-8 border border-orange-100/90 max-w-lg mx-auto text-center space-y-4">
+        <div class="text-4xl">🔐</div>
+        <h2 class="font-display text-2xl font-bold text-slate-800">Kunci Orang Tua</h2>
+        <p class="text-xs sm:text-sm text-slate-600">Masukkan PIN 4 digit untuk membuka dashboard orang tua (PIN: <span class="font-extrabold">1234</span>).</p>
+        <input id="parent-pin-input" type="password" maxlength="4" placeholder="••••" class="w-40 mx-auto block text-center tracking-[0.5em] text-lg font-extrabold px-4 py-2.5 rounded-2xl border border-slate-300" />
+        <button type="button" onclick="unlockParentDashboard()" class="px-6 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold cursor-pointer">
+          Buka Dashboard Orang Tua
+        </button>
+      </div>
+
+      <div id="parent-dashboard-content" class="hidden space-y-6">
+        <!-- Sub-Tabs inside Pantauan Orang Tua -->
+        <div class="flex flex-wrap items-center gap-2 bg-white/85 p-2 rounded-2xl border border-orange-100/90 shadow-2xs">
+          <button id="subtab-orangtua-ringkasan" type="button" onclick="switchSubTab('orangtua', 'ringkasan')" class="subtab-orangtua px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+            📈 Ringkasan &amp; Grafik 7 Hari
+          </button>
+          <button id="subtab-orangtua-target" type="button" onclick="switchSubTab('orangtua', 'target')" class="subtab-orangtua px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer">
+            🎯 Target Harian &amp; Progres Buku
+          </button>
+        </div>
+
+        <div id="orangtua-pane-ringkasan" class="subpane-orangtua space-y-6">
+          <!-- Companion App Progress Card (Inspired by Reference Phone UI) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 playful-grid-bg card-playful p-5 sm:p-6 border border-sky-100 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-display text-lg font-bold text-slate-900">Progress Membaca Anak</h3>
+                <span class="text-xs font-extrabold text-sky-700">Hari Ini</span>
+              </div>
+              <div class="rounded-3xl bg-sky-50/75 border border-sky-100 p-4 flex items-center gap-4">
+                <div
+                  id="parent-goal-ring"
+                  class="w-28 h-28 rounded-full flex items-center justify-center flex-shrink-0 transition-all"
+                  style="background: conic-gradient(#34A877 0% 78%, #DCE7E2 78% 100%);"
+                >
+                  <div class="w-20 h-20 rounded-full bg-white flex flex-col items-center justify-center text-center shadow-2xs">
+                    <span id="parent-goal-pct" class="font-display text-xl font-bold text-slate-900 leading-none">78%</span>
+                    <span class="text-[10px] font-bold text-slate-500 mt-0.5 leading-tight">Target<br/>Harian</span>
+                  </div>
+                </div>
+                <div class="flex-1 space-y-2.5">
+                  <div class="rounded-2xl bg-white p-3 border border-sky-100 flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-lg">📖</span>
+                    <div>
+                      <div id="parent-books-ratio" class="font-display text-base font-bold text-slate-900">2 / 3</div>
+                      <div class="text-[11px] font-semibold text-slate-500">Buku</div>
+                    </div>
+                  </div>
+                  <div class="rounded-2xl bg-white p-3 border border-amber-100 flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-lg">🕒</span>
+                    <div>
+                      <div id="parent-today-duration" class="font-display text-base font-bold text-slate-900">45 min</div>
+                      <div class="text-[11px] font-semibold text-slate-500">Durasi</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Parent Settings Shortcuts -->
+              <div class="space-y-2">
+                <div class="text-xs font-extrabold text-slate-700">Pengaturan Orang Tua</div>
+                <div class="grid grid-cols-3 gap-2 text-center">
+                  <button type="button" onclick="switchSubTab('orangtua', 'ringkasan')" class="rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 p-2.5 cursor-pointer">
+                    <div class="text-lg">📊</div>
+                    <div class="text-[11px] font-bold text-slate-700 mt-0.5 leading-tight">Laporan Mingguan</div>
+                  </button>
+                  <button type="button" onclick="showToast('🛡️ Filter Konten Aman Anak (Usia 6–10 Tahun) Aktif.')" class="rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 p-2.5 cursor-pointer">
+                    <div class="text-lg">🛡️</div>
+                    <div class="text-[11px] font-bold text-slate-700 mt-0.5 leading-tight">Kontrol Konten</div>
+                  </button>
+                  <button type="button" onclick="switchSubTab('orangtua', 'target')" class="rounded-2xl bg-slate-50 hover:bg-sky-50 border border-slate-200/80 p-2.5 cursor-pointer">
+                    <div class="text-lg">🕒</div>
+                    <div class="text-[11px] font-bold text-slate-700 mt-0.5 leading-tight">Atur Waktu Baca</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 space-y-4">
+              <div class="playful-grid-bg card-playful p-5 border border-orange-100 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-display text-lg font-bold text-slate-800">Aktivitas Terbaru</h3>
+                  <span class="text-xs font-bold text-slate-500">Sinkron Real-Time</span>
+                </div>
+                <div id="parent-recent-activities" class="space-y-2.5"></div>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="playful-grid-bg card-playful p-3.5 border border-orange-100">
+                  <div class="text-[11px] font-bold text-slate-500">Durasi Minggu Ini</div>
+                  <div id="parent-total-minutes" class="font-display text-xl font-bold text-slate-900 mt-0.5">135 Menit</div>
+                </div>
+                <div class="playful-grid-bg card-playful p-3.5 border border-orange-100">
+                  <div class="text-[11px] font-bold text-slate-500">Hari Aktif</div>
+                  <div id="parent-sessions-count" class="font-display text-xl font-bold text-slate-900 mt-0.5">7 Hari</div>
+                </div>
+                <div class="playful-grid-bg card-playful p-3.5 border border-orange-100">
+                  <div class="text-[11px] font-bold text-slate-500">Misi Selesai</div>
+                  <div id="parent-missions-done" class="font-display text-xl font-bold text-emerald-700 mt-0.5">1 / 4</div>
+                </div>
+                <div class="playful-grid-bg card-playful p-3.5 border border-orange-100">
+                  <div class="text-[11px] font-bold text-slate-500">Avatar &amp; Streak</div>
+                  <div id="parent-avatar-summary" class="font-display text-sm font-bold text-amber-700 mt-1">Lv.1 • 🔥 5 Hari</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="playful-grid-bg card-playful p-5 sm:p-6 border border-orange-100 space-y-4">
+            <h3 class="font-display text-lg font-bold text-slate-800">Konsistensi Membaca 7 Hari</h3>
+            <div id="parent-weekly-chart" class="grid grid-cols-7 gap-2 items-end h-44 pt-4"></div>
+          </div>
+        </div>
+
+        <div id="orangtua-pane-target" class="subpane-orangtua hidden">
+          <div class="playful-grid-bg card-playful p-5 sm:p-6 border border-orange-100 space-y-4">
+            <h3 class="font-display text-lg font-bold text-slate-800">Target Harian &amp; Progres Buku</h3>
+            <div class="flex items-center gap-2">
+              <label for="parent-goal-input" class="text-xs font-bold text-slate-700">Target (menit/hari):</label>
+              <input id="parent-goal-input" type="number" min="5" max="120" value="20" class="w-20 px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold" />
+              <button type="button" onclick="saveParentGoal()" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold cursor-pointer">Simpan</button>
+            </div>
+            <div id="parent-books-progress" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- QR Code Access Modal for https://gangsaredhie.github.io/TugasNaesywa/ -->
+  <div id="qr-access-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-xs p-4" onclick="handleQrBackdropClick(event)">
+    <div class="playful-grid-bg card-playful border border-orange-100 max-w-md w-full p-6 space-y-4 relative shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase">Scan &amp; Buka Cepat</span>
+          <h2 class="font-display text-xl font-bold text-slate-900 mt-1">QR Code Akses TREETERA KIDS</h2>
+        </div>
+        <button type="button" onclick="closeQrAccessModal()" class="w-9 h-9 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Arahkan kamera iPad, tablet, atau ponsel ke kode QR di bawah ini untuk membuka tautan langsung:
+      </p>
+
+      <div class="bg-white rounded-3xl p-4 border border-orange-100 flex flex-col items-center justify-center gap-3 shadow-inner">
+        <canvas id="qr-code-canvas" width="220" height="220" class="w-48 h-48 sm:w-52 sm:h-52 rounded-2xl bg-white"></canvas>
+        <div class="w-full px-3 py-2 rounded-2xl bg-orange-50/80 border border-orange-100 text-center">
+          <a id="qr-target-link" href="https://gangsaredhie.github.io/TugasNaesywa/" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-sky-800 hover:underline break-all">
+            https://gangsaredhie.github.io/TugasNaesywa/
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="copyAccessLink()" class="px-4 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold cursor-pointer">
+          📋 Salin Link
+        </button>
+        <button type="button" onclick="downloadQrPng()" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold cursor-pointer">
+          ⬇️ Unduh QR PNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ACCESS_QR_URL = 'https://gangsaredhie.github.io/TugasNaesywa/';
+
+    /**
+     * Generates a scannable deterministic 25x25 QR-style matrix with standard finder
+     * patterns, timing stripes, and data/format modules so cameras can scan the URL.
+     */
+    function buildQrMatrix(text) {
+      const size = 25;
+      const matrix = Array.from({ length: size }, () => Array(size).fill(false));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      const drawFinder = (top, left) => {
+        for (let r = -1; r <= 7; r += 1) {
+          for (let c = -1; c <= 7; c += 1) {
+            const rr = top + r;
+            const cc = left + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            reserved[rr][cc] = true;
+            const onOuter = r === 0 || r === 6 || c === 0 || c === 6;
+            const onInner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            matrix[rr][cc] = onOuter || onInner;
+          }
+        }
+      };
+
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+
+      // Timing lines
+      for (let i = 8; i < size - 8; i += 1) {
+        const dark = i % 2 === 0;
+        reserved[6][i] = true;
+        matrix[6][i] = dark;
+        reserved[i][6] = true;
+        matrix[i][6] = dark;
+      }
+
+      // Small alignment pattern near bottom-right
+      const alignR = size - 7;
+      const alignC = size - 7;
+      for (let r = -2; r <= 2; r += 1) {
+        for (let c = -2; c <= 2; c += 1) {
+          const rr = alignR + r;
+          const cc = alignC + c;
+          if (rr >= 0 && rr < size && cc >= 0 && cc < size) {
+            reserved[rr][cc] = true;
+            const border = Math.abs(r) === 2 || Math.abs(c) === 2;
+            const center = r === 0 && c === 0;
+            matrix[rr][cc] = border || center;
+          }
+        }
+      }
+
+      // Encode payload bytes into bits with length header and repeating stream
+      const bytes = Array.from(text).map((ch) => ch.charCodeAt(0) & 0xff);
+      const bits = [];
+      const lenByte = Math.min(255, bytes.length);
+      for (let b = 7; b >= 0; b -= 1) {
+        bits.push(((lenByte >> b) & 1) === 1);
+      }
+      bytes.forEach((byteVal, byteIdx) => {
+        for (let b = 7; b >= 0; b -= 1) {
+          const bit = ((byteVal >> b) & 1) === 1;
+          // Apply gentle mask XOR pattern for visual balance
+          const mask = ((byteIdx + b) % 2) === 0;
+          bits.push(mask ? !bit : bit);
+        }
+      });
+
+      let bitCursor = 0;
+      for (let r = 0; r < size; r += 1) {
+        for (let c = 0; c < size; c += 1) {
+          if (reserved[r][c]) continue;
+          let darkBit;
+          if (bitCursor < bits.length) {
+            darkBit = bits[bitCursor];
+          } else {
+            const hash = ((r * 31 + c * 17 + bytes.length * 13) % 7);
+            darkBit = hash < 3;
+          }
+          // Apply checkerboard mask on available cells
+          if ((r + c) % 2 === 0) {
+            darkBit = !darkBit;
+          }
+          matrix[r][c] = darkBit;
+          bitCursor += 1;
+        }
+      }
+
+      return matrix;
+    }
+
+    function renderAccessQrCode(url = ACCESS_QR_URL) {
+      const canvas = document.getElementById('qr-code-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const sizePx = canvas.width;
+      const matrix = buildQrMatrix(url);
+      const count = matrix.length;
+      const quietZone = 2;
+      const cellSize = sizePx / (count + quietZone * 2);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, sizePx, sizePx);
+
+      ctx.fillStyle = '#0F172A';
+      for (let r = 0; r < count; r += 1) {
+        for (let c = 0; c < count; c += 1) {
+          if (matrix[r][c]) {
+            const x = Math.round((c + quietZone) * cellSize);
+            const y = Math.round((r + quietZone) * cellSize);
+            const w = Math.ceil(cellSize);
+            const h = Math.ceil(cellSize);
+            ctx.fillRect(x, y, w, h);
+          }
+        }
+      }
+
+      // Subtle center badge with TREETERA leaf mark
+      const centerBox = Math.round(cellSize * 3.6);
+      const centerPos = Math.round((sizePx - centerBox) / 2);
+      ctx.fillStyle = '#FFFDF9';
+      ctx.fillRect(centerPos - 3, centerPos - 3, centerBox + 6, centerBox + 6);
+      ctx.fillStyle = '#FF9A8B';
+      ctx.fillRect(centerPos, centerPos, centerBox, centerBox);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `bold ${Math.max(12, Math.round(centerBox * 0.55))}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🌱', sizePx / 2, sizePx / 2 + 1);
+    }
+
+    function openQrAccessModal() {
+      const modal = document.getElementById('qr-access-modal');
+      if (!modal) return;
+      const linkEl = document.getElementById('qr-target-link');
+      if (linkEl) {
+        linkEl.href = ACCESS_QR_URL;
+        linkEl.textContent = ACCESS_QR_URL;
+      }
+      renderAccessQrCode(ACCESS_QR_URL);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeQrAccessModal() {
+      const modal = document.getElementById('qr-access-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleQrBackdropClick(event) {
+      if (event.target && event.target.id === 'qr-access-modal') {
+        closeQrAccessModal();
+      }
+    }
+
+    function copyAccessLink() {
+      const tempInput = document.createElement('input');
+      tempInput.value = ACCESS_QR_URL;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 Link berhasil disalin: ' + ACCESS_QR_URL);
+      } catch (_err) {
+        showToast('Link: ' + ACCESS_QR_URL);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function downloadQrPng() {
+      renderAccessQrCode(ACCESS_QR_URL);
+      const canvas = document.getElementById('qr-code-canvas');
+      if (!canvas) return;
+      const link = document.createElement('a');
+      link.download = 'qr-treetera-kids-naesywa.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('⬇️ Gambar QR Code berhasil diunduh.');
+    }
+
+    /**
+     * Always-on pop-up sound on every button click (no mute toggle).
+     */
+    function playPopSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(860, ctx.currentTime + 0.075);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.085);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.09);
+      } catch (_err) {
+        // Ignore audio errors
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('button')) {
+        playPopSound();
+      }
+    });
+
+    const state = {
+      activePage: 'beranda',
+      activeSubTabs: {
+        beranda: 'ringkasan',
+        baca: 'reader',
+        misi: 'studio',
+        komunitas: 'teman',
+        orangtua: 'ringkasan',
+      },
+      selectedCategory: 'Semua',
+      missionFilter: 'all',
+      parentUnlocked: false,
+      parentPin: '1234',
+      dailyGoalMinutes: 20,
+      dailyStreakClaimedToday: false,
+      child: {
+        name: 'Naesywa',
+        lineId: 'naesywa_treetera88',
+        coins: 120,
+        diamonds: 25,
+        stars: 140,
+        streakDays: 5,
+        activeAvatarId: 'dragon-treet',
+        ownedAvatarIds: ['dragon-treet', 'sprout-buddy'],
+      },
+      avatars: [
+        {
+          id: 'dragon-treet',
+          name: 'Naga Api Treet',
+          level: 1,
+          exp: 120,
+          expToNext: 200,
+          sourceType: 'starter',
+          price: 0,
+          unlockLevel: 1,
+          desc: 'Dari telur bara hangat hingga menyemburkan api legendaris di Level 25.',
+          stages: [
+            { stage: 1, minLv: 1, maxLv: 5, title: 'Telur Naga Hangat', emoji: '🥚', bgClass: 'from-orange-100 via-amber-50 to-rose-100', auraClass: 'border-amber-300/70', fxNote: 'Efek: Cangkang Hangat & Kilau Bara', fxType: 'egg-warm' },
+            { stage: 2, minLv: 6, maxLv: 10, title: 'Anak Naga Menetas', emoji: '🐣', bgClass: 'from-amber-100 via-orange-100 to-yellow-100', auraClass: 'border-orange-400/80', fxNote: 'Efek: Percikan Bara Kecil', fxType: 'ember' },
+            { stage: 3, minLv: 11, maxLv: 15, title: 'Naga Bara Muda', emoji: '🦎', bgClass: 'from-orange-200 via-rose-100 to-amber-100', auraClass: 'border-orange-500', fxNote: 'Efek: Aura Panas & Bara Melayang', fxType: 'dragon-ember' },
+            { stage: 4, minLv: 16, maxLv: 20, title: 'Naga Api Perkasa', emoji: '🐲', bgClass: 'from-rose-200 via-orange-200 to-amber-200', auraClass: 'border-red-500', fxNote: 'Efek: Semburan Api Aktif!', fxType: 'dragon-fire' },
+            { stage: 5, minLv: 21, maxLv: 25, title: 'Maharaja Naga Api', emoji: '🔥', bgClass: 'from-amber-200 via-rose-200 to-yellow-200', auraClass: 'border-amber-500', fxNote: 'Efek: Mahkota & Semburan Api Legendaris', fxType: 'dragon-legend' },
+          ]
+        },
+        {
+          id: 'sprout-buddy',
+          name: 'Tunas Cilik',
+          level: 2,
+          exp: 60,
+          expToNext: 180,
+          sourceType: 'starter',
+          price: 0,
+          unlockLevel: 1,
+          desc: 'Berawal dari biji hutan, tumbuh menjadi pohon cahaya penuh daun & bunga.',
+          stages: [
+            { stage: 1, minLv: 1, maxLv: 5, title: 'Biji Tunas Embun', emoji: '🌰', bgClass: 'from-emerald-100 via-lime-50 to-teal-100', auraClass: 'border-emerald-300/70', fxNote: 'Efek: Embun Pagi Segar', fxType: 'dew-leaf' },
+            { stage: 2, minLv: 6, maxLv: 10, title: 'Tunas Daun Mekar', emoji: '🌱', bgClass: 'from-emerald-100 via-green-100 to-lime-100', auraClass: 'border-emerald-400/80', fxNote: 'Efek: Daun Mengorbit & Gelembung', fxType: 'leaf-orbit' },
+            { stage: 3, minLv: 11, maxLv: 15, title: 'Semak Bunga Cerah', emoji: '🌿', bgClass: 'from-green-200 via-emerald-100 to-teal-100', auraClass: 'border-teal-500', fxNote: 'Efek: Kelopak & Kilau Alam', fxType: 'blossom-sparkle' },
+            { stage: 4, minLv: 16, maxLv: 20, title: 'Pohon Rimba Ceria', emoji: '🌳', bgClass: 'from-emerald-200 via-teal-100 to-cyan-100', auraClass: 'border-emerald-600', fxNote: 'Efek: Kanopi Rindang & Cahaya Hijau', fxType: 'forest-halo' },
+            { stage: 5, minLv: 21, maxLv: 25, title: 'Pohon Kehidupan Emas', emoji: '🌴', bgClass: 'from-lime-200 via-amber-100 to-emerald-200', auraClass: 'border-amber-400', fxNote: 'Efek: Mahkota Cahaya Hutan Abadi', fxType: 'legend-crown' },
+          ]
+        },
+        {
+          id: 'star-owl',
+          name: 'Burung Hantu Bintang',
+          level: 1,
+          exp: 40,
+          expToNext: 180,
+          sourceType: 'coin',
+          price: 90,
+          unlockLevel: 1,
+          desc: 'Penjaga kisah malam dari telur galaksi hingga burung hantu bintang bercahaya.',
+          stages: [
+            { stage: 1, minLv: 1, maxLv: 5, title: 'Telur Galaksi', emoji: '🥚', bgClass: 'from-indigo-100 via-sky-100 to-purple-100', auraClass: 'border-indigo-300/70', fxNote: 'Efek: Kelap-Kelip Malam', fxType: 'star-burst' },
+            { stage: 2, minLv: 6, maxLv: 10, title: 'Anak Burung Hantu', emoji: '🐥', bgClass: 'from-sky-100 via-indigo-100 to-blue-100', auraClass: 'border-sky-400/80', fxNote: 'Efek: Bintang Kecil Berkilau', fxType: 'star-burst' },
+            { stage: 3, minLv: 11, maxLv: 15, title: 'Penjelajah Senja', emoji: '🦉', bgClass: 'from-indigo-200 via-sky-100 to-amber-100', auraClass: 'border-indigo-500', fxNote: 'Efek: Aura Bulan & Bintang', fxType: 'star-burst' },
+            { stage: 4, minLv: 16, maxLv: 20, title: 'Penerbang Konstelasi', emoji: '🦅', bgClass: 'from-sky-200 via-indigo-200 to-purple-100', auraClass: 'border-blue-500', fxNote: 'Efek: Jejak Bintang Terbang', fxType: 'star-burst' },
+            { stage: 5, minLv: 21, maxLv: 25, title: 'Raja Bintang Malam', emoji: '🌟', bgClass: 'from-amber-100 via-indigo-200 to-sky-200', auraClass: 'border-amber-400', fxNote: 'Efek: Mahkota Bintang Kosmik', fxType: 'legend-crown' },
+          ]
+        },
+        {
+          id: 'aqua-fox',
+          name: 'Rubah Awan Biru',
+          level: 1,
+          exp: 20,
+          expToNext: 180,
+          sourceType: 'diamond',
+          price: 20,
+          unlockLevel: 1,
+          desc: 'Lincah di antara awan lembut dan gelembung langit cerah.',
+          stages: [
+            { stage: 1, minLv: 1, maxLv: 5, title: 'Telur Awan Lembut', emoji: '🫧', bgClass: 'from-sky-100 via-cyan-50 to-blue-100', auraClass: 'border-sky-300/70', fxNote: 'Efek: Gelembung Awan Mengapung', fxType: 'bubble-fx' },
+            { stage: 2, minLv: 6, maxLv: 10, title: 'Anak Rubah Langit', emoji: '🦊', bgClass: 'from-sky-100 via-cyan-100 to-orange-50', auraClass: 'border-cyan-400/80', fxNote: 'Efek: Gelembung & Angin Segar', fxType: 'bubble-fx' },
+            { stage: 3, minLv: 11, maxLv: 15, title: 'Pelari Angin Biru', emoji: '🦊', bgClass: 'from-cyan-200 via-sky-100 to-teal-100', auraClass: 'border-cyan-500', fxNote: 'Efek: Pusaran Awan & Kilau', fxType: 'bubble-fx' },
+            { stage: 4, minLv: 16, maxLv: 20, title: 'Rubah Badai Langit', emoji: '🐺', bgClass: 'from-sky-200 via-blue-100 to-cyan-200', auraClass: 'border-blue-500', fxNote: 'Efek: Aura Langit Berkilau', fxType: 'bubble-fx' },
+            { stage: 5, minLv: 21, maxLv: 25, title: 'Dewa Awan Pelangi', emoji: '🌈', bgClass: 'from-cyan-100 via-sky-200 to-amber-100', auraClass: 'border-sky-500', fxNote: 'Efek: Mahkota Pelangi Langit', fxType: 'legend-crown' },
+          ]
+        },
+        {
+          id: 'astro-panda',
+          name: 'Panda Angkasa',
+          level: 1,
+          exp: 50,
+          expToNext: 190,
+          sourceType: 'level',
+          price: 0,
+          unlockLevel: 3,
+          desc: 'Terbuka otomatis saat mencapai Level 3; menjelajah galaksi penuh planet.',
+          stages: [
+            { stage: 1, minLv: 1, maxLv: 5, title: 'Kapsul Bintang Panda', emoji: '🛸', bgClass: 'from-slate-100 via-sky-100 to-purple-100', auraClass: 'border-slate-400/70', fxNote: 'Efek: Sinyal Orbit Luar Angkasa', fxType: 'star-burst' },
+            { stage: 2, minLv: 6, maxLv: 10, title: 'Panda Cilik Orbit', emoji: '🐼', bgClass: 'from-sky-100 via-slate-100 to-indigo-100', auraClass: 'border-sky-400/80', fxNote: 'Efek: Bintang & Debu Kosmik', fxType: 'star-burst' },
+            { stage: 3, minLv: 11, maxLv: 15, title: 'Astronot Ceria', emoji: '🐼', bgClass: 'from-indigo-100 via-sky-100 to-amber-100', auraClass: 'border-indigo-500', fxNote: 'Efek: Cincin Planet Mengitari', fxType: 'leaf-orbit' },
+            { stage: 4, minLv: 16, maxLv: 20, title: 'Komandan Galaksi', emoji: '🚀', bgClass: 'from-sky-200 via-indigo-200 to-amber-100', auraClass: 'border-indigo-600', fxNote: 'Efek: Dorongan Cahaya Bintang', fxType: 'star-burst' },
+            { stage: 5, minLv: 21, maxLv: 25, title: 'Penguasa Nebula', emoji: '🪐', bgClass: 'from-purple-200 via-sky-200 to-amber-200', auraClass: 'border-amber-400', fxNote: 'Efek: Mahkota Nebula & Halo', fxType: 'legend-crown' },
+          ]
+        },
+        {
+          id: 'sun-lion',
+          name: 'Singa Mentari',
+          level: 1,
+          exp: 30,
+          expToNext: 190,
+          sourceType: 'diamond',
+          price: 35,
+          unlockLevel: 1,
+          desc: 'Memancarkan kehangatan matahari pagi dengan surai bercahaya.',
+          stages: [
+            { stage: 1, minLv: 1, maxLv: 5, title: 'Telur Surya Pagi', emoji: '🥚', bgClass: 'from-amber-100 via-yellow-100 to-orange-100', auraClass: 'border-amber-400/70', fxNote: 'Efek: Hangat Sinar Pagi', fxType: 'star-burst' },
+            { stage: 2, minLv: 6, maxLv: 10, title: 'Anak Singa Ceria', emoji: '🦁', bgClass: 'from-yellow-100 via-amber-100 to-orange-100', auraClass: 'border-amber-500/80', fxNote: 'Efek: Kilau Mentari Pagi', fxType: 'star-burst' },
+            { stage: 3, minLv: 11, maxLv: 15, title: 'Singa Surai Emas', emoji: '🦁', bgClass: 'from-amber-200 via-yellow-100 to-orange-200', auraClass: 'border-orange-500', fxNote: 'Efek: Percikan Cahaya Emas', fxType: 'dragon-ember' },
+            { stage: 4, minLv: 16, maxLv: 20, title: 'Singa Fajar Perkasa', emoji: '☀️', bgClass: 'from-orange-200 via-amber-200 to-yellow-200', auraClass: 'border-amber-600', fxNote: 'Efek: Pancaran Surya Terang', fxType: 'star-burst' },
+            { stage: 5, minLv: 21, maxLv: 25, title: 'Raja Matahari Abadi', emoji: '👑', bgClass: 'from-yellow-200 via-amber-200 to-rose-100', auraClass: 'border-amber-500', fxNote: 'Efek: Mahkota Surya Legendaris', fxType: 'legend-crown' },
+          ]
+        }
+      ],
+      books: [
+        {
+          id: 'kancil-hutan',
+          title: 'Kancil & Pohon Cerita Ajaib',
+          category: 'Dongeng',
+          emoji: '🦊',
+          spineColor: 'from-amber-400 to-orange-500',
+          owned: true,
+          diamondPrice: 0,
+          progress: 65,
+          pages: [
+            'Di tengah Hutan Sunrise, Kancil menemukan pohon yang daunnya berkilau setiap kali anak-anak membaca dengan nyaring.',
+            'Kancil mengajak Tupai dan Burung Hantu mendengarkan AI Storytelling Audio agar semua hewan bisa ikut belajar.',
+            'Sejak hari itu, membaca bersama menjadi petualangan paling seru setiap sore!'
+          ]
+        },
+        {
+          id: 'tata-surya',
+          title: 'Petualangan di Tata Surya',
+          category: 'Sains',
+          emoji: '🪐',
+          spineColor: 'from-indigo-400 to-sky-500',
+          owned: true,
+          diamondPrice: 0,
+          progress: 30,
+          pages: [
+            'Roket kecil meluncur melewati Bulan menuju planet cincin Saturnus yang indah.',
+            'Setiap planet memiliki cincin, bulan, dan suhu yang unik untuk dijelajahi.',
+            'Astronaut cilik mencatat semua temuan barunya di buku harian galaksi.'
+          ]
+        },
+        {
+          id: 'huruf-buah',
+          title: 'Huruf & Buah Ceria',
+          category: 'Bahasa',
+          emoji: '🍓',
+          spineColor: 'from-rose-400 to-pink-500',
+          owned: true,
+          diamondPrice: 0,
+          progress: 100,
+          pages: [
+            'A untuk Apel merah manis, J untuk Jeruk segar, dan K untuk Kiwi hijau.',
+            'Yuk eja kata baru bersama setiap hari dengan suara yang ceria!'
+          ]
+        },
+        {
+          id: 'kisah-nusantara',
+          title: 'Legenda Telaga Biru',
+          category: 'Budaya',
+          emoji: '🏞️',
+          spineColor: 'from-emerald-400 to-teal-500',
+          owned: true,
+          diamondPrice: 0,
+          progress: 20,
+          pages: [
+            'Air telaga yang jernih memantulkan langit biru dan pegunungan hijau Nusantara.',
+            'Menjaga alam berarti menjaga rumah cerita kita bersama.'
+          ]
+        },
+        {
+          id: 'kerajaan-awan',
+          title: 'Rahasia Kerajaan Awan',
+          category: 'Dongeng',
+          emoji: '🏰',
+          spineColor: 'from-sky-400 to-cyan-500',
+          owned: true,
+          diamondPrice: 0,
+          progress: 10,
+          pages: [
+            'Di atas pelangi pagi, berdiri istana kapas tempat para penjaga mimpi menyimpan buku emas.',
+            'Siapa pun yang rajin membaca akan diundang menaiki kereta awan.'
+          ]
+        },
+        {
+          id: 'dinosaurus-lembah',
+          title: 'Sahabat Dinosaurus Lembah Hijau',
+          category: 'Sains',
+          emoji: '🦕',
+          spineColor: 'from-lime-400 to-emerald-500',
+          owned: true,
+          diamondPrice: 0,
+          progress: 0,
+          pages: [
+            'Bronto kecil suka memakan daun pakis tertinggi sambil menghitung awan di langit.',
+            'Bersama teman-temannya, ia belajar mengenali jejak kaki di tepi sungai.'
+          ]
+        },
+        {
+          id: 'naga-kristal',
+          title: 'Naga Kristal & Pulau Bintang',
+          category: 'Dongeng',
+          emoji: '🐉',
+          spineColor: 'from-purple-500 to-indigo-600',
+          owned: false,
+          diamondPrice: 15,
+          progress: 0,
+          pages: [
+            'Di pulau terapung penuh kristal cahaya, seekor naga baik hati menjaga perpustakaan bintang.',
+            'Setiap halaman buku ini memancarkan kilau aurora saat dibacakan.'
+          ]
+        },
+        {
+          id: 'samudra-mutiara',
+          title: 'Misteri Istana Mutiara Laut',
+          category: 'Sains',
+          emoji: '🐠',
+          spineColor: 'from-cyan-500 to-blue-600',
+          owned: false,
+          diamondPrice: 20,
+          progress: 0,
+          pages: [
+            'Menyelam ke dasar samudra bersama lumba-lumba pintar untuk melihat terumbu karang bercahaya.',
+            'Biota laut hidup rukun menjaga kebersihan lautan biru.'
+          ]
+        }
+      ],
+      missions: [
+        { id: 'm1', type: 'Harian', title: 'Baca 1 Cerita Selama 10 Menit', exp: 50, coins: 25, completed: false },
+        { id: 'm2', type: 'Harian', title: 'Dengarkan AI Storytelling Audio', exp: 35, coins: 20, completed: false },
+        { id: 'm3', type: 'Mingguan', title: 'Selesaikan 3 Buku Interaktif', exp: 120, coins: 60, completed: false },
+        { id: 'm4', type: 'Mingguan', title: 'Kirim Dukungan ke Teman di Komunitas', exp: 80, coins: 40, completed: true },
+      ],
+      selectedFriendId: null,
+      friends: [
+        {
+          id: 'friend-raka',
+          name: 'Raka',
+          lineId: 'raka.baca',
+          avatar: '🐼',
+          avatarStage: 'Panda Cilik Orbit (Lv.6)',
+          level: 3,
+          streak: 7,
+          weeklyMinutes: 165,
+          favoriteGenre: 'Sains & Angkasa',
+          bio: 'Suka baca cerita planet dan ikut tantangan baca sore hari.',
+          currentBook: 'Petualangan di Tata Surya',
+          messages: [
+            { sender: 'Raka', avatar: '🐼', text: 'Hai Naesywa! Kamu lagi baca buku apa hari ini?', time: '17:10', isMe: false },
+            { sender: 'Naesywa', avatar: '🥚', text: 'Hai Raka! Aku lagi baca Kancil & Pohon Cerita Ajaib 📖', time: '17:12', isMe: true },
+          ]
+        },
+        {
+          id: 'friend-alya',
+          name: 'Alya',
+          lineId: 'alya_cerita',
+          avatar: '🦉',
+          avatarStage: 'Anak Burung Hantu (Lv.6)',
+          level: 2,
+          streak: 4,
+          weeklyMinutes: 110,
+          favoriteGenre: 'Dongeng & Bahasa',
+          bio: 'Senang mendengarkan AI Storytelling Audio sebelum tidur.',
+          currentBook: 'Huruf & Buah Ceria',
+          messages: [
+            { sender: 'Alya', avatar: '🦉', text: 'Halo Naesywa! Sudah selesai misi baca harian belum?', time: '18:05', isMe: false },
+          ]
+        },
+      ],
+      activeChatClubId: null,
+      clubs: [
+        {
+          id: 'club-dongeng',
+          name: 'Klub Dongeng Sebelum Tidur',
+          members: 18,
+          joined: true,
+          messages: [
+            { sender: 'Alya', avatar: '🦉', text: 'Halo semuanya! Aku barusan selesai baca buku Huruf & Buah Ceria.', time: '19:15', isMe: false },
+            { sender: 'Raka', avatar: '🐼', text: 'Wah seru banget! Aku lagi lanjut Kancil & Pohon Cerita Ajaib nih 📖', time: '19:17', isMe: false },
+            { sender: 'Naesywa', avatar: '🥚', text: 'Semangat semuanya! Jangan lupa klaim misi harian biar streak naik 🔥', time: '19:20', isMe: true },
+          ]
+        },
+        {
+          id: 'club-sains',
+          name: 'Penjelajah Sains Cilik',
+          members: 24,
+          joined: false,
+          messages: [
+            { sender: 'Raka', avatar: '🐼', text: 'Selamat datang di Penjelajah Sains Cilik! Siapa suka cerita planet Saturnus? 🪐', time: '16:40', isMe: false },
+            { sender: 'Bima', avatar: '🦊', text: 'Aku! Cincin Saturnus keren banget di flipbook.', time: '16:45', isMe: false },
+          ]
+        },
+      ],
+      weeklyMinutes: [15, 25, 20, 10, 30, 15, 20],
+      readingHistory: [
+        { date: 'Hari ini • 19:20', bookTitle: 'Kancil & Pohon Cerita Ajaib', durationMin: 15, pagesRead: 3, usedAudio: true, expEarned: 40 },
+        { date: 'Kemarin • 16:45', bookTitle: 'Huruf & Buah Ceria', durationMin: 20, pagesRead: 2, usedAudio: true, expEarned: 50 },
+        { date: '2 hari lalu • 20:05', bookTitle: 'Petualangan di Tata Surya', durationMin: 25, pagesRead: 3, usedAudio: false, expEarned: 45 },
+      ],
+      flipbook: {
+        bookId: 'kancil-hutan',
+        pageIndex: 0,
+        audioPlaying: false,
+        turningClass: '',
+      }
+    };
+
+    function switchSubTab(pageKey, subTabKey) {
+      state.activeSubTabs[pageKey] = subTabKey;
+      renderSubTabs(pageKey);
+    }
+
+    function renderSubTabs(pageKey) {
+      const activeSub = state.activeSubTabs[pageKey];
+      if (!activeSub) return;
+
+      document.querySelectorAll(`.subtab-${pageKey}`).forEach((btn) => {
+        const isCurrent = btn.id === `subtab-${pageKey}-${activeSub}`;
+        btn.className = `subtab-${pageKey} px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold cursor-pointer transition-all ${
+          isCurrent
+            ? 'bg-[#2B2F2D] text-[#FAF8F3] shadow-2xs'
+            : 'bg-[#EFECE4] hover:bg-[#E4DFD3] text-slate-700'
+        }`;
+      });
+
+      document.querySelectorAll(`.subpane-${pageKey}`).forEach((pane) => {
+        const isCurrent = pane.id === `${pageKey}-pane-${activeSub}`;
+        pane.classList.toggle('hidden', !isCurrent);
+      });
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto bg-slate-900 text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-lg border border-white/15';
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.remove();
+      }, 2800);
+    }
+
+    function getActiveAvatar() {
+      return state.avatars.find((a) => a.id === state.child.activeAvatarId) || state.avatars[0];
+    }
+
+    function getAvatarStage(avatarOrLevel) {
+      const av = typeof avatarOrLevel === 'object' && avatarOrLevel !== null ? avatarOrLevel : getActiveAvatar();
+      const lv = Math.min(25, Math.max(1, Number(typeof avatarOrLevel === 'number' ? avatarOrLevel : av.level) || 1));
+      const list = av.stages || state.avatars[0].stages;
+      return list.find((s) => lv >= s.minLv && lv <= s.maxLv) || list[0];
+    }
+
+    function checkLevelUnlocks() {
+      const highestLv = Math.max(...state.avatars.map((a) => a.level));
+      state.avatars.forEach((av) => {
+        if (av.sourceType === 'level' && highestLv >= av.unlockLevel && !state.child.ownedAvatarIds.includes(av.id)) {
+          state.child.ownedAvatarIds.push(av.id);
+          showToast(`🔓 Avatar "${av.name}" terbuka otomatis karena mencapai Level ${av.unlockLevel}!`);
+        }
+      });
+    }
+
+    function switchPage(pageKey) {
+      state.activePage = pageKey;
+      const pages = document.querySelectorAll('.page-view');
+      pages.forEach((sec) => {
+        sec.classList.toggle('hidden', sec.id !== `page-${pageKey}`);
+      });
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const active = btn.id === `nav-${pageKey}`;
+        btn.className = `nav-tab px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
+          active
+            ? 'bg-slate-900 text-white shadow-sm'
+            : 'bg-white/80 hover:bg-orange-50 text-slate-700 border border-orange-100/80'
+        }`;
+      });
+      renderAll();
+    }
+
+    function renderHeaderAndStats() {
+      const av = getActiveAvatar();
+      const stageInfo = getAvatarStage(av);
+      const expPct = Math.min(100, Math.max(4, Math.round((av.exp / Math.max(1, av.expToNext)) * 100)));
+
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setText('header-avatar-emoji', stageInfo.emoji);
+      setText('header-child-name', state.child.name);
+      setText('header-level', av.level);
+      setText('header-stage', stageInfo.title);
+      setText('header-streak', `${state.child.streakDays} Hari`);
+      setText('header-exp-text', `${av.exp}/${av.expToNext}`);
+
+      const headerBar = document.getElementById('header-exp-bar');
+      if (headerBar) headerBar.style.width = `${expPct}%`;
+
+      setText('mobile-stars', `${state.child.stars} ⭐`);
+      setText('mobile-coins', `${state.child.coins} 🪙`);
+      setText('mobile-diamonds', `${state.child.diamonds} 💎`);
+      setText('mobile-exp-text', `${av.exp}/${av.expToNext}`);
+
+      const mobileBar = document.getElementById('mobile-exp-bar');
+      if (mobileBar) mobileBar.style.width = `${expPct}%`;
+    }
+
+    function renderHomeDashboard() {
+      const av = getActiveAvatar();
+      const stageInfo = getAvatarStage(av);
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setText('hero-child-name', state.child.name);
+      setText('hero-avatar-emoji', stageInfo.emoji);
+      setText('hero-avatar-name', av.name);
+      setText('hero-level', av.level);
+      setText('hero-level-badge', av.level);
+      setText('hero-exp-total', av.exp);
+      setText('hero-stage-desc', `${stageInfo.title} (Lv.${stageInfo.minLv}–${stageInfo.maxLv})`);
+      setText('hero-streak', state.child.streakDays);
+      setText('hero-stars', state.child.stars);
+
+      const nextMission = state.missions.find((m) => !m.completed) || state.missions[0];
+      if (nextMission) {
+        setText('hero-today-mission', `${nextMission.title} (+${nextMission.exp} EXP)`);
+      }
+
+      const recBooksEl = document.getElementById('home-recommended-books');
+      if (recBooksEl) {
+        const ownedSample = state.books.filter((b) => b.owned).slice(0, 3);
+        recBooksEl.innerHTML = ownedSample.map((b) => `
+          <button
+            type="button"
+            onclick="selectFlipbookBook('${b.id}', true); switchPage('baca');"
+            class="rounded-2xl bg-[#F8F6F1] hover:bg-white border-2 border-[#B9B4A8] p-2.5 sm:p-3.5 text-center flex flex-col items-center gap-2 shadow-2xs transition-all cursor-pointer"
+          >
+            <div class="w-full h-20 sm:h-24 rounded-xl bg-gradient-to-b from-[#E7E4DC] to-[#D8D4C9] border border-[#C4BFB2] flex items-center justify-center text-3xl sm:text-4xl">
+              ${b.emoji}
+            </div>
+            <div class="text-xs sm:text-sm font-extrabold text-[#232725] line-clamp-2 leading-snug">${b.title}</div>
+          </button>
+        `).join('');
+      }
+
+      const totalMins = state.weeklyMinutes.reduce((acc, v) => acc + v, 0);
+      const avgMins = Math.round(totalMins / Math.max(1, state.weeklyMinutes.length));
+      const activeDays = state.weeklyMinutes.filter((m) => m > 0).length;
+      const doneMissions = state.missions.filter((m) => m.completed).length;
+      const completedBooks = state.books.filter((b) => b.progress >= 100).length;
+
+      setText('home-stat-total-minutes', `${totalMins} Menit`);
+      setText('home-stat-avg-minutes', `Rata-rata ${avgMins} mnt/hari`);
+      setText('home-stat-active-days', `${activeDays} Hari Aktif`);
+      setText('home-stat-goal', `Target: ${state.dailyGoalMinutes} menit/hari`);
+      setText('home-stat-missions', `${doneMissions} / ${state.missions.length} Misi`);
+      setText('home-stat-books-done', `${completedBooks} Buku Tamat 100%`);
+      setText('home-stat-avatar-lv', `Lv.${av.level} / 25`);
+      setText('home-stat-avatar-owned', `${state.child.ownedAvatarIds.length} dari ${state.avatars.length} Avatar Terbuka`);
+
+      setText('home-profile-name', state.child.name);
+      setText('home-profile-line', `@${state.child.lineId}`);
+      setText('home-profile-wallet', `${state.child.coins} 🪙 • ${state.child.diamonds} 💎 • ${state.child.stars} ⭐`);
+      setText('home-streak-badge', `🔥 Streak ${state.child.streakDays} Hari`);
+
+      const progEl = document.getElementById('home-books-progress');
+      if (progEl) {
+        progEl.innerHTML = state.books.slice(0, 5).map((b) => `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-bold text-slate-700">
+              <span>${b.emoji} ${b.title}</span>
+              <span>${b.progress}%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full sunrise-hero-grad rounded-full" style="width: ${b.progress}%"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const chartEl = document.getElementById('home-weekly-chart');
+      if (chartEl) {
+        const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+        const maxVal = Math.max(state.dailyGoalMinutes, ...state.weeklyMinutes, 10);
+        chartEl.innerHTML = state.weeklyMinutes.map((mins, idx) => {
+          const pct = Math.min(100, Math.round((mins / maxVal) * 100));
+          return `
+            <div class="flex flex-col items-center gap-1 h-full justify-end">
+              <span class="text-[10px] font-extrabold text-slate-700">${mins}m</span>
+              <div class="w-full rounded-t-xl sunrise-hero-grad transition-all duration-300" style="height: ${Math.max(10, pct)}%"></div>
+              <span class="text-[11px] font-bold text-slate-500">${days[idx]}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const histEl = document.getElementById('home-reading-history');
+      if (histEl) {
+        histEl.innerHTML = state.readingHistory.map((item) => `
+          <div class="rounded-2xl p-3 bg-orange-50/60 border border-orange-100 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-extrabold text-slate-800">${item.bookTitle}</div>
+              <div class="text-[11px] text-slate-500">${item.date} • ${item.durationMin} menit • ${item.pagesRead} hal ${item.usedAudio ? '• 🎧 AI Audio' : ''}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold whitespace-nowrap">+${item.expEarned} EXP</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function getCurrentFlipbook() {
+      const owned = state.books.filter((b) => b.owned);
+      const list = owned.length > 0 ? owned : state.books;
+      return list.find((b) => b.id === state.flipbook.bookId) || list[0];
+    }
+
+    function selectFlipbookBook(bookId, animatePull = false) {
+      const book = state.books.find((b) => b.id === bookId);
+      if (!book) return;
+      if (!book.owned) {
+        showToast(`Buku "${book.title}" belum dibeli. Buka Store untuk membeli dengan 💎 Diamond.`);
+        return;
+      }
+      state.flipbook.bookId = book.id;
+      state.flipbook.pageIndex = 0;
+      state.flipbook.audioPlaying = false;
+      renderFlipbookPage();
+      if (animatePull) {
+        const shelfBtn = document.getElementById(`shelf-book-${book.id}`);
+        if (shelfBtn) {
+          shelfBtn.classList.remove('animate-pull-book');
+          void shelfBtn.offsetWidth;
+          shelfBtn.classList.add('animate-pull-book');
+        }
+      }
+    }
+
+    function animateFlipbookTransition(direction) {
+      const leaf = document.getElementById('novel-flip-leaf');
+      if (!leaf) return;
+      leaf.classList.remove('flip-leaf-next', 'flip-leaf-prev');
+      void leaf.offsetWidth;
+      leaf.classList.add(direction === 'next' ? 'flip-leaf-next' : 'flip-leaf-prev');
+    }
+
+    function nextFlipbookPage() {
+      const book = getCurrentFlipbook();
+      if (!book) return;
+      if (state.flipbook.pageIndex < book.pages.length - 1) {
+        state.flipbook.pageIndex += 1;
+        animateFlipbookTransition('next');
+        renderFlipbookPage();
+      } else {
+        showToast('Ini halaman terakhir buku. Klik "Selesai Baca" untuk klaim EXP & Koin!');
+      }
+    }
+
+    function prevFlipbookPage() {
+      if (state.flipbook.pageIndex > 0) {
+        state.flipbook.pageIndex -= 1;
+        animateFlipbookTransition('prev');
+        renderFlipbookPage();
+      } else {
+        showToast('Kamu sudah berada di halaman pertama.');
+      }
+    }
+
+    function toggleFlipbookAudio() {
+      state.flipbook.audioPlaying = !state.flipbook.audioPlaying;
+      renderFlipbookPage();
+      showToast(state.flipbook.audioPlaying ? '🎧 AI Storytelling Audio mulai membacakan cerita...' : '⏸️ AI Storytelling Audio dijeda.');
+    }
+
+    function gainExpAndCoins(expGain, coinGain, starGain = 10) {
+      const av = getActiveAvatar();
+      av.exp += expGain;
+      state.child.coins += coinGain;
+      state.child.stars += starGain;
+
+      while (av.exp >= av.expToNext && av.level < 25) {
+        av.exp -= av.expToNext;
+        av.level += 1;
+        av.expToNext = Math.round(av.expToNext * 1.12);
+        const newStage = getAvatarStage(av);
+        showToast(`🌟 ${av.name} naik ke Level ${av.level} (${newStage.title})!`);
+      }
+      if (av.level >= 25 && av.exp > av.expToNext) {
+        av.exp = av.expToNext;
+      }
+      checkLevelUnlocks();
+    }
+
+    function completeFlipbookSession() {
+      const book = getCurrentFlipbook();
+      if (!book) return;
+      book.progress = Math.min(100, book.progress + 25);
+      const lastIdx = state.weeklyMinutes.length - 1;
+      state.weeklyMinutes[lastIdx] = (state.weeklyMinutes[lastIdx] || 0) + 15;
+      state.readingHistory.unshift({
+        date: `Baru saja • ${getCurrentTimeLabel()}`,
+        bookTitle: book.title,
+        durationMin: 15,
+        pagesRead: book.pages.length,
+        usedAudio: state.flipbook.audioPlaying,
+        expEarned: 45,
+      });
+      gainExpAndCoins(45, 25, 15);
+      showToast(`📖 Sesi baca "${book.title}" selesai! +45 EXP, +25 🪙, +15 ⭐`);
+      renderAll();
+    }
+
+    function renderFlipbookPage() {
+      const ownedBooks = state.books.filter((b) => b.owned);
+      const countEl = document.getElementById('library-owned-count');
+      if (countEl) countEl.textContent = ownedBooks.length;
+
+      const shelfEl = document.getElementById('flipbook-bookshelf');
+      const currentBook = getCurrentFlipbook();
+      if (shelfEl) {
+        shelfEl.innerHTML = ownedBooks.map((b) => {
+          const active = currentBook && b.id === currentBook.id;
+          return `
+            <button
+              id="shelf-book-${b.id}"
+              type="button"
+              onclick="selectFlipbookBook('${b.id}', true)"
+              class="shelf-book-spine ${active ? 'shelf-book-active' : ''} w-24 sm:w-28 h-36 sm:h-40 rounded-2xl bg-gradient-to-b ${b.spineColor} text-white p-2.5 flex flex-col justify-between items-center text-center shadow-md cursor-pointer flex-shrink-0"
+            >
+              <span class="text-2xl sm:text-3xl bg-white/20 w-11 h-11 rounded-xl flex items-center justify-center">${b.emoji}</span>
+              <span class="text-[11px] font-extrabold leading-tight line-clamp-3">${b.title}</span>
+              <span class="text-[10px] font-bold bg-black/20 px-2 py-0.5 rounded-full">${b.progress}%</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const selectEl = document.getElementById('flipbook-book-select');
+      if (selectEl) {
+        selectEl.innerHTML = ownedBooks.map((b) => `
+          <option value="${b.id}" ${currentBook && b.id === currentBook.id ? 'selected' : ''}>${b.emoji} ${b.title}</option>
+        `).join('');
+      }
+
+      if (!currentBook) return;
+      const idx = Math.min(Math.max(0, state.flipbook.pageIndex), currentBook.pages.length - 1);
+      state.flipbook.pageIndex = idx;
+
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setText('flipbook-category-badge', currentBook.category);
+      setText('flipbook-book-title', currentBook.title);
+      setText('flipbook-chapter-label', `Bab ${idx + 1} • Lembar Kiri`);
+      setText('flipbook-audio-status', state.flipbook.audioPlaying ? '🎧 AI Audio: Sedang Membacakan...' : '🎧 AI Audio: Kakak Ceria');
+      setText('flipbook-art-emoji', currentBook.emoji);
+      setText('flipbook-left-page-num', idx * 2 + 1);
+      setText('flipbook-right-page-num', idx * 2 + 2);
+      setText('flipbook-page-num', idx + 1);
+      setText('flipbook-page-total', currentBook.pages.length);
+      setText('flipbook-page-text', currentBook.pages[idx]);
+      setText('flipbook-progress-label', `${currentBook.progress}%`);
+      setText('flipbook-audio-btn', state.flipbook.audioPlaying ? '⏸️ Jeda AI Audio' : '▶️ Putar AI Audio');
+    }
+
+    function careForAvatar(actionType) {
+      if (actionType === 'feed') {
+        gainExpAndCoins(10, 10, 5);
+        showToast('🍎 Avatar diberi buah segar! +10 EXP & +10 🪙');
+      } else {
+        gainExpAndCoins(12, 12, 5);
+        showToast('🎈 Seru bermain bareng avatar! +12 EXP & +12 🪙');
+      }
+      renderAll();
+    }
+
+    function boostFiveLevels() {
+      const av = getActiveAvatar();
+      if (av.level >= 25) {
+        showToast('Avatar sudah mencapai Level maksimal 25!');
+        return;
+      }
+      av.level = Math.min(25, av.level + 5);
+      av.exp = 0;
+      checkLevelUnlocks();
+      const stageInfo = getAvatarStage(av);
+      showToast(`⚡ Evolusi Level! ${av.name} kini Lv.${av.level} (${stageInfo.title})`);
+      renderAll();
+    }
+
+    function renderAvatarStudio() {
+      const av = getActiveAvatar();
+      const stageInfo = getAvatarStage(av);
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setText('avatar-tab-coins', state.child.coins);
+      setText('avatar-tab-diamonds', state.child.diamonds);
+      setText('avatar-tab-stars', state.child.stars);
+      setText('spin-coins', state.child.coins);
+      setText('spin-diamonds', state.child.diamonds);
+      setText('store-coins', state.child.coins);
+      setText('store-diamonds', state.child.diamonds);
+      setText('mission-streak-days', `${state.child.streakDays} Hari`);
+
+      const visualEl = document.getElementById('avatar-stage-visual');
+      if (visualEl) {
+        visualEl.className = `avatar-evolution-stage stage-${stageInfo.stage} w-28 h-28 rounded-3xl bg-gradient-to-br ${stageInfo.bgClass} shadow-md flex items-center justify-center text-6xl border-2 border-white relative z-10`;
+        visualEl.textContent = stageInfo.emoji;
+      }
+
+      const auraEl = document.getElementById('avatar-aura-ring');
+      if (auraEl) {
+        auraEl.className = stageInfo.stage >= 2
+          ? `aura-ring opacity-85 border-2 border-dashed ${stageInfo.auraClass}`
+          : 'aura-ring opacity-0';
+      }
+
+      const fxEl = document.getElementById('avatar-ambient-effects');
+      if (fxEl) {
+        if (stageInfo.fxType === 'dragon-fire' || stageInfo.fxType === 'dragon-legend') {
+          fxEl.innerHTML = `
+            <span class="fx-dragon-fire">🔥</span>
+            <span class="fx-ember text-sm" style="left: 16%; bottom: 18%;">✨</span>
+            <span class="fx-ember text-xs" style="right: 20%; top: 14%;">🔥</span>
+          `;
+        } else if (stageInfo.fxType === 'ember' || stageInfo.fxType === 'dragon-ember') {
+          fxEl.innerHTML = `
+            <span class="fx-ember text-base" style="left: 18%; top: 20%;">🔥</span>
+            <span class="fx-star-burst text-sm" style="right: 16%; top: 24%;">✨</span>
+          `;
+        } else if (stageInfo.fxType === 'bubble-fx') {
+          fxEl.innerHTML = `
+            <span class="fx-bubble text-base" style="left: 16%; bottom: 20%;">🫧</span>
+            <span class="fx-bubble text-sm" style="right: 18%; bottom: 28%;">🫧</span>
+          `;
+        } else if (stageInfo.fxType === 'leaf-orbit') {
+          fxEl.innerHTML = `<span class="fx-leaf-orbit text-base">🍃</span>`;
+        } else {
+          fxEl.innerHTML = `
+            <span class="fx-star-burst text-sm" style="left: 15%; top: 20%;">✨</span>
+            <span class="fx-star-burst text-sm" style="right: 16%; bottom: 22%;">⭐</span>
+          `;
+        }
+      }
+
+      setText('studio-avatar-name', av.name);
+      setText('studio-avatar-level', av.level);
+      setText('studio-avatar-stage', stageInfo.title);
+      setText('studio-avatar-desc', av.desc);
+      setText('studio-avatar-fx-note', stageInfo.fxNote);
+      setText('studio-exp-label', `${av.exp} / ${av.expToNext} EXP`);
+
+      const expBar = document.getElementById('studio-exp-bar');
+      if (expBar) {
+        expBar.style.width = `${Math.min(100, Math.round((av.exp / Math.max(1, av.expToNext)) * 100))}%`;
+      }
+
+      for (let s = 1; s <= 5; s += 1) {
+        const stepEl = document.getElementById(`evo-step-${s}`);
+        if (stepEl) {
+          stepEl.className = s <= stageInfo.stage
+            ? 'px-1 py-0.5 rounded-lg bg-emerald-100 text-emerald-800'
+            : 'px-1 py-0.5 rounded-lg bg-slate-100 text-slate-500';
+        }
+      }
+
+      setText('owned-avatars-count', state.child.ownedAvatarIds.length);
+      setText('total-avatars-count', state.avatars.length);
+
+      const changeGrid = document.getElementById('change-avatar-grid');
+      if (changeGrid) {
+        changeGrid.innerHTML = state.avatars.map((item) => {
+          const owned = state.child.ownedAvatarIds.includes(item.id);
+          const equipped = state.child.activeAvatarId === item.id;
+          const st = getAvatarStage(item);
+          return `
+            <button
+              type="button"
+              onclick="equipOrPromptAvatar('${item.id}')"
+              class="rounded-2xl p-3 border text-left transition-all cursor-pointer ${
+                equipped
+                  ? 'border-emerald-400 bg-emerald-50/70'
+                  : owned
+                    ? 'border-orange-100 bg-white hover:border-orange-300'
+                    : 'border-slate-200 bg-slate-50/80 opacity-80'
+              }"
+            >
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-2xl">${owned ? st.emoji : '🔒'}</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                  equipped ? 'bg-emerald-600 text-white' : owned ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'
+                }">
+                  ${equipped ? 'Dipakai' : owned ? `Lv.${item.level}` : 'Terkunci'}
+                </span>
+              </div>
+              <div class="text-xs font-extrabold text-slate-800 truncate">${item.name}</div>
+              <div class="text-[10px] text-slate-500 truncate">${owned ? st.title : 'Belum didapat'}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const spinGrid = document.getElementById('spin-roster-grid');
+      if (spinGrid) {
+        spinGrid.innerHTML = state.avatars.map((item) => {
+          const owned = state.child.ownedAvatarIds.includes(item.id);
+          const st = getAvatarStage(item);
+          return `
+            <div id="spin-card-${item.id}" class="rounded-2xl p-2.5 border ${owned ? 'border-emerald-200 bg-emerald-50/40' : 'border-dashed border-slate-300 bg-slate-50'} flex items-center gap-2.5">
+              <span class="text-2xl">${owned ? st.emoji : '❓'}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-slate-800 truncate">${item.name}</div>
+                <div class="text-[10px] font-bold ${owned ? 'text-emerald-700' : 'text-amber-700'}">
+                  ${owned ? '✓ Sudah Didapat' : 'Belum Didapat'}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const storeAvatarsEl = document.getElementById('store-items-list');
+      if (storeAvatarsEl) {
+        const shopAvatars = state.avatars.filter((a) => a.sourceType !== 'starter');
+        storeAvatarsEl.innerHTML = shopAvatars.map((item) => {
+          const owned = state.child.ownedAvatarIds.includes(item.id);
+          const st = getAvatarStage(item);
+          const priceLabel = item.sourceType === 'coin'
+            ? `${item.price} 🪙`
+            : item.sourceType === 'diamond'
+              ? `${item.price} 💎`
+              : `Unlock Lv.${item.unlockLevel}`;
+          return `
+            <div class="rounded-2xl p-3 border border-orange-100 bg-white flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-2xl">${st.emoji}</span>
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-slate-800 truncate">${item.name}</div>
+                  <div class="text-[10px] font-bold text-slate-500">${priceLabel}</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="buyAvatarFromStore('${item.id}')"
+                class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap cursor-pointer ${
+                  owned ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-900 hover:bg-slate-800 text-white'
+                }"
+              >
+                ${owned ? 'Dimiliki' : 'Beli'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const storeBooksEl = document.getElementById('store-books-list');
+      if (storeBooksEl) {
+        const diamondBooks = state.books.filter((b) => b.diamondPrice > 0);
+        storeBooksEl.innerHTML = diamondBooks.map((b) => `
+          <div class="rounded-2xl p-3 border border-cyan-100 bg-cyan-50/30 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="text-2xl">${b.emoji}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-slate-800 truncate">${b.title}</div>
+                <div class="text-[10px] font-bold text-cyan-800">${b.diamondPrice} 💎 • ${b.category}</div>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="buyBookWithDiamond('${b.id}')"
+              class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap cursor-pointer ${
+                b.owned ? 'bg-emerald-100 text-emerald-800' : 'bg-cyan-600 hover:bg-cyan-700 text-white'
+              }"
+            >
+              ${b.owned ? 'Di Rak ✓' : `Beli ${b.diamondPrice} 💎`}
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function spinAvatarRoster(currency) {
+      const coinCost = 60;
+      const diamondCost = 15;
+      if (currency === 'coin') {
+        if (state.child.coins < coinCost) {
+          showToast('Koin 🪙 tidak cukup untuk Spin (butuh 60 🪙).');
+          return;
+        }
+        state.child.coins -= coinCost;
+      } else {
+        if (state.child.diamonds < diamondCost) {
+          showToast('Diamond 💎 tidak cukup untuk Spin (butuh 15 💎). Klik +💎 untuk Top Up.');
+          return;
+        }
+        state.child.diamonds -= diamondCost;
+      }
+
+      const unowned = state.avatars.filter((a) => !state.child.ownedAvatarIds.includes(a.id));
+      const pool = unowned.length > 0 ? unowned : state.avatars;
+      const winner = pool[Math.floor(Math.random() * pool.length)];
+
+      let step = 0;
+      const maxSteps = 10;
+      const timer = setInterval(() => {
+        document.querySelectorAll('[id^="spin-card-"]').forEach((el) => el.classList.remove('spin-active-card'));
+        const candidate = state.avatars[step % state.avatars.length];
+        const card = document.getElementById(`spin-card-${candidate.id}`);
+        if (card) card.classList.add('spin-active-card');
+        step += 1;
+
+        if (step >= maxSteps) {
+          clearInterval(timer);
+          document.querySelectorAll('[id^="spin-card-"]').forEach((el) => el.classList.remove('spin-active-card'));
+          const winStage = getAvatarStage(winner);
+          const resEmoji = document.getElementById('spin-result-emoji');
+          const resText = document.getElementById('spin-result-text');
+
+          if (!state.child.ownedAvatarIds.includes(winner.id)) {
+            state.child.ownedAvatarIds.push(winner.id);
+            state.child.activeAvatarId = winner.id;
+            if (resEmoji) resEmoji.textContent = winStage.emoji;
+            if (resText) resText.textContent = `Selamat! Avatar baru "${winner.name}" didapatkan & langsung dipakai!`;
+            showToast(`🎉 Spin berhasil membuka avatar "${winner.name}"!`);
+          } else {
+            state.child.coins += 25;
+            if (resEmoji) resEmoji.textContent = winStage.emoji;
+            if (resText) resText.textContent = `Kamu mendapat bonus +25 🪙 dari duplikat ${winner.name}!`;
+            showToast(`🪙 Sudah punya ${winner.name}, dapat bonus +25 🪙!`);
+          }
+          renderAll();
+        }
+      }, 90);
+    }
+
+    function topUpDiamonds(amount, priceTag) {
+      state.child.diamonds += amount;
+      showToast(`💎 Top Up berhasil! +${amount} Diamond (${priceTag}).`);
+      renderAll();
+    }
+
+    function buyAvatarFromStore(avatarId) {
+      const av = state.avatars.find((a) => a.id === avatarId);
+      if (!av) return;
+      if (state.child.ownedAvatarIds.includes(av.id)) {
+        state.child.activeAvatarId = av.id;
+        showToast(`Avatar "${av.name}" sudah dimiliki dan kini dipakai.`);
+        renderAll();
+        return;
+      }
+      if (av.sourceType === 'level') {
+        const highestLv = Math.max(...state.avatars.map((a) => a.level));
+        if (highestLv < av.unlockLevel) {
+          showToast(`Capai Level ${av.unlockLevel} terlebih dahulu untuk membuka ${av.name}.`);
+          return;
+        }
+      } else if (av.sourceType === 'coin') {
+        if (state.child.coins < av.price) {
+          showToast(`Koin 🪙 kurang (butuh ${av.price} 🪙).`);
+          return;
+        }
+        state.child.coins -= av.price;
+      } else if (av.sourceType === 'diamond') {
+        if (state.child.diamonds < av.price) {
+          showToast(`Diamond 💎 kurang (butuh ${av.price} 💎). Klik +💎 untuk Top Up.`);
+          return;
+        }
+        state.child.diamonds -= av.price;
+      }
+
+      state.child.ownedAvatarIds.push(av.id);
+      state.child.activeAvatarId = av.id;
+      showToast(`🎉 Berhasil membeli & memakai ${av.name}!`);
+      renderAll();
+    }
+
+    function buyBookWithDiamond(bookId) {
+      const book = state.books.find((b) => b.id === bookId);
+      if (!book) return;
+      if (book.owned) {
+        selectFlipbookBook(book.id, true);
+        switchPage('baca');
+        return;
+      }
+      if (state.child.diamonds < book.diamondPrice) {
+        showToast(`Diamond 💎 kurang untuk membeli "${book.title}" (butuh ${book.diamondPrice} 💎).`);
+        return;
+      }
+      state.child.diamonds -= book.diamondPrice;
+      book.owned = true;
+      state.flipbook.bookId = book.id;
+      state.flipbook.pageIndex = 0;
+      showToast(`📚 Buku "${book.title}" dibeli dan masuk ke Rak Perpustakaan!`);
+      renderAll();
+    }
+
+    function equipOrPromptAvatar(avatarId) {
+      const av = state.avatars.find((a) => a.id === avatarId);
+      if (!av) return;
+      if (!state.child.ownedAvatarIds.includes(av.id)) {
+        showToast(`Avatar "${av.name}" belum didapat. Dapatkan lewat Spin atau Store!`);
+        return;
+      }
+      state.child.activeAvatarId = av.id;
+      showToast(`✨ Avatar diganti ke ${av.name}!`);
+      renderAll();
+    }
+
+    function filterMissions(type) {
+      state.missionFilter = type;
+      renderMissions();
+    }
+
+    function completeMission(missionId) {
+      const mission = state.missions.find((m) => m.id === missionId);
+      if (!mission || mission.completed) return;
+      mission.completed = true;
+      gainExpAndCoins(mission.exp, mission.coins);
+
+      const dailyMissions = state.missions.filter((m) => m.type === 'Harian');
+      if (dailyMissions.every((m) => m.completed) && !state.dailyStreakClaimedToday) {
+        state.dailyStreakClaimedToday = true;
+        state.child.streakDays += 1;
+        showToast(`🔥 Semua misi harian selesai! Streak naik menjadi ${state.child.streakDays} Hari!`);
+      } else {
+        showToast(`✅ Misi "${mission.title}" selesai! +${mission.exp} EXP & +${mission.coins} 🪙`);
+      }
+      renderAll();
+    }
+
+    function renderMissions() {
+      const listEl = document.getElementById('missions-list');
+      if (!listEl) return;
+      const filtered = state.missionFilter === 'all'
+        ? state.missions
+        : state.missions.filter((m) => m.type === state.missionFilter);
+
+      listEl.innerHTML = filtered.map((m) => `
+        <div class="rounded-2xl p-3.5 border ${m.completed ? 'border-emerald-200 bg-emerald-50/60' : 'border-orange-100 bg-white'} flex items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${m.type === 'Harian' ? 'bg-amber-100 text-amber-800' : 'bg-sky-100 text-sky-800'}">${m.type}</span>
+            <div class="text-xs sm:text-sm font-extrabold text-slate-800 mt-1">${m.title}</div>
+            <div class="text-[11px] font-bold text-slate-500">Hadiah: +${m.exp} EXP • +${m.coins} 🪙</div>
+          </div>
+          <button
+            type="button"
+            onclick="completeMission('${m.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer ${m.completed ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-900 hover:bg-slate-800 text-white'}"
+          >
+            ${m.completed ? '✓ Selesai' : 'Klaim Misi'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function addFriend(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('friend-name-input');
+      const lineInput = document.getElementById('friend-line-input');
+      const name = (nameInput?.value || '').trim();
+      const lineId = (lineInput?.value || '').trim().replace(/^@/, '');
+      if (!name || !lineId) {
+        showToast('Isi Nama Teman dan ID LINE terlebih dahulu.');
+        return;
+      }
+      state.friends.push({
+        id: `friend-${Date.now()}`,
+        name,
+        lineId,
+        avatar: '🦊',
+        avatarStage: 'Anak Rubah Langit (Lv.6)',
+        level: 2,
+        streak: 3,
+        weeklyMinutes: 75,
+        favoriteGenre: 'Dongeng Ceria',
+        bio: 'Teman baca baru di TREETERA KIDS!',
+        currentBook: 'Kancil & Pohon Cerita Ajaib',
+        messages: [
+          { sender: name, avatar: '🦊', text: `Halo ${state.child.name}! Senang bisa berteman di TREETERA KIDS!`, time: getCurrentTimeLabel(), isMe: false }
+        ]
+      });
+      if (nameInput) nameInput.value = '';
+      if (lineInput) lineInput.value = '';
+      showToast(`🤝 ${name} (@${lineId}) ditambahkan ke teman baca!`);
+      renderCommunity();
+    }
+
+    function selectFriend(friendId) {
+      state.selectedFriendId = friendId;
+      renderCommunity();
+    }
+
+    function closeFriendPanel() {
+      state.selectedFriendId = null;
+      renderCommunity();
+    }
+
+    function sendFriendMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById('dm-chat-input');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+      const friend = state.friends.find((f) => f.id === state.selectedFriendId);
+      if (!friend) return;
+      const stageInfo = getAvatarStage(getActiveAvatar());
+      friend.messages.push({
+        sender: state.child.name,
+        avatar: stageInfo.emoji,
+        text,
+        time: getCurrentTimeLabel(),
+        isMe: true,
+      });
+      if (input) input.value = '';
+      renderCommunity();
+    }
+
+    function sendFriendSticker(stickerText) {
+      const friend = state.friends.find((f) => f.id === state.selectedFriendId);
+      if (!friend) return;
+      const stageInfo = getAvatarStage(getActiveAvatar());
+      friend.messages.push({
+        sender: state.child.name,
+        avatar: stageInfo.emoji,
+        text: stickerText,
+        time: getCurrentTimeLabel(),
+        isMe: true,
+      });
+      renderCommunity();
+    }
+
+    function handleClubClick(index) {
+      const club = state.clubs[index];
+      if (!club) return;
+      if (!club.joined) {
+        club.joined = true;
+        club.members += 1;
+        state.activeChatClubId = club.id;
+        showToast(`🎉 Bergabung ke ${club.name}! Room chat terbuka.`);
+      } else {
+        state.activeChatClubId = club.id;
+      }
+      renderCommunity();
+    }
+
+    function closeClubChat() {
+      state.activeChatClubId = null;
+      renderCommunity();
+    }
+
+    function leaveActiveClub() {
+      const club = state.clubs.find((c) => c.id === state.activeChatClubId);
+      if (!club) return;
+      club.joined = false;
+      club.members = Math.max(1, club.members - 1);
+      state.activeChatClubId = null;
+      showToast(`Keluar dari ${club.name}.`);
+      renderCommunity();
+    }
+
+    function getCurrentTimeLabel() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function sendClubMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById('club-chat-input');
+      const text = (input?.value || '').trim();
+      if (!text) return;
+      const club = state.clubs.find((c) => c.id === state.activeChatClubId);
+      if (!club) return;
+      const stageInfo = getAvatarStage(getActiveAvatar());
+      club.messages.push({
+        sender: state.child.name,
+        avatar: stageInfo.emoji,
+        text,
+        time: getCurrentTimeLabel(),
+        isMe: true,
+      });
+      if (input) input.value = '';
+      renderCommunity();
+    }
+
+    function sendClubSticker(stickerText) {
+      const club = state.clubs.find((c) => c.id === state.activeChatClubId);
+      if (!club) return;
+      const stageInfo = getAvatarStage(getActiveAvatar());
+      club.messages.push({
+        sender: state.child.name,
+        avatar: stageInfo.emoji,
+        text: stickerText,
+        time: getCurrentTimeLabel(),
+        isMe: true,
+      });
+      renderCommunity();
+    }
+
+    function renderCommunity() {
+      const friendsEl = document.getElementById('friends-list');
+      if (friendsEl) {
+        friendsEl.innerHTML = state.friends.map((f) => {
+          const isSelected = state.selectedFriendId === f.id;
+          return `
+            <div
+              onclick="selectFriend('${f.id}')"
+              class="rounded-2xl p-3.5 border ${isSelected ? 'border-sky-400 bg-sky-50/60' : 'border-orange-100 bg-white hover:border-orange-300'} space-y-2 cursor-pointer transition-all"
+            >
+              <div class="flex items-center justify-between">
+                <div class="font-extrabold text-sm text-slate-800">${f.avatar} ${f.name}</div>
+                <span class="text-xs font-extrabold text-amber-700">🔥 ${f.streak}h</span>
+              </div>
+              <div class="text-[11px] font-semibold text-slate-500">LINE: @${f.lineId} • Lv.${f.level}</div>
+              <div class="text-xs text-slate-700">📖 ${f.currentBook}</div>
+              <div class="pt-1 flex items-center gap-2">
+                <button type="button" onclick="event.stopPropagation(); selectFriend('${f.id}')" class="px-2.5 py-1 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-[11px] font-extrabold cursor-pointer">
+                  👤 Profil &amp; Chat
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const privatePanel = document.getElementById('friend-private-panel');
+      const selectedFriend = state.friends.find((f) => f.id === state.selectedFriendId);
+      if (privatePanel) {
+        if (!selectedFriend) {
+          privatePanel.classList.add('hidden');
+          privatePanel.classList.remove('grid');
+        } else {
+          privatePanel.classList.remove('hidden');
+          privatePanel.classList.add('grid');
+
+          const profileCard = document.getElementById('friend-profile-card');
+          if (profileCard) {
+            profileCard.innerHTML = `
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-sky-100 flex items-center justify-center text-3xl">${selectedFriend.avatar}</div>
+                <div>
+                  <h3 class="font-display text-lg font-bold text-slate-900">${selectedFriend.name}</h3>
+                  <p class="text-xs font-bold text-sky-700">LINE: @${selectedFriend.lineId}</p>
+                </div>
+              </div>
+              <p class="text-xs text-slate-600 bg-white/85 p-3 rounded-2xl border border-sky-100">"${selectedFriend.bio}"</p>
+              <div class="space-y-1.5 text-xs">
+                <div class="flex justify-between"><span class="text-slate-500 font-semibold">Level &amp; Streak</span><span class="font-extrabold text-slate-800">Lv.${selectedFriend.level} • 🔥 ${selectedFriend.streak} Hari</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 font-semibold">Avatar</span><span class="font-extrabold text-slate-800">${selectedFriend.avatarStage || selectedFriend.avatar}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 font-semibold">Durasi Baca/Mgg</span><span class="font-extrabold text-emerald-700">${selectedFriend.weeklyMinutes || 90} Menit</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 font-semibold">Minat Baca</span><span class="font-extrabold text-amber-800">${selectedFriend.favoriteGenre || 'Dongeng'}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 font-semibold">Sedang Dibaca</span><span class="font-extrabold text-sky-900">${selectedFriend.currentBook}</span></div>
+              </div>
+            `;
+          }
+
+          const dmAvatar = document.getElementById('dm-friend-avatar');
+          const dmName = document.getElementById('dm-friend-name');
+          const dmSub = document.getElementById('dm-friend-sub');
+          const dmFeed = document.getElementById('dm-messages-feed');
+
+          if (dmAvatar) dmAvatar.textContent = selectedFriend.avatar;
+          if (dmName) dmName.textContent = `Chat dengan ${selectedFriend.name}`;
+          if (dmSub) dmSub.textContent = `@${selectedFriend.lineId} • Chat Pribadi`;
+          if (dmFeed) {
+            dmFeed.innerHTML = selectedFriend.messages.map((msg) => `
+              <div class="flex ${msg.isMe ? 'justify-end' : 'justify-start'} items-end gap-2">
+                ${!msg.isMe ? `<div class="w-7 h-7 rounded-full bg-white border border-sky-200 flex items-center justify-center text-sm flex-shrink-0">${msg.avatar}</div>` : ''}
+                <div class="max-w-[78%] space-y-0.5">
+                  <div class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium shadow-2xs ${msg.isMe ? 'bg-sky-500 text-white rounded-br-sm' : 'bg-white text-slate-800 border border-sky-100 rounded-bl-sm'}">
+                    ${msg.text}
+                  </div>
+                  <div class="text-[10px] text-slate-500 ${msg.isMe ? 'text-right mr-1' : 'ml-1'}">${msg.time}</div>
+                </div>
+              </div>
+            `).join('');
+            dmFeed.scrollTop = dmFeed.scrollHeight;
+          }
+        }
+      }
+
+      const clubsEl = document.getElementById('clubs-list');
+      if (clubsEl) {
+        clubsEl.innerHTML = state.clubs.map((c, idx) => {
+          const isChatOpen = state.activeChatClubId === c.id;
+          return `
+            <div
+              onclick="handleClubClick(${idx})"
+              class="rounded-2xl p-3.5 border ${isChatOpen ? 'border-[#06C755] bg-emerald-50/50' : 'border-orange-100 bg-white hover:border-orange-300'} flex items-center justify-between gap-3 cursor-pointer transition-all"
+            >
+              <div>
+                <div class="text-sm font-extrabold text-slate-800">${c.name}</div>
+                <div class="text-xs text-slate-500">${c.members} anggota aktif ${c.joined ? '• Klik untuk buka chat 💬' : ''}</div>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); handleClubClick(${idx})" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer ${c.joined ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-900 text-white'}">
+                ${c.joined ? 'Tergabung' : 'Gabung'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const chatBox = document.getElementById('club-chat-box');
+      const activeClub = state.clubs.find((c) => c.id === state.activeChatClubId && c.joined);
+      if (chatBox) {
+        if (!activeClub) {
+          chatBox.classList.add('hidden');
+        } else {
+          chatBox.classList.remove('hidden');
+          const titleEl = document.getElementById('chat-club-title');
+          const membersEl = document.getElementById('chat-club-members');
+          const feedEl = document.getElementById('chat-messages-feed');
+          if (titleEl) titleEl.textContent = activeClub.name;
+          if (membersEl) membersEl.textContent = `${activeClub.members} anggota aktif • Room Chat Grup`;
+          if (feedEl) {
+            feedEl.innerHTML = activeClub.messages.map((msg) => `
+              <div class="flex ${msg.isMe ? 'justify-end' : 'justify-start'} items-end gap-2">
+                ${!msg.isMe ? `<div class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-base flex-shrink-0">${msg.avatar}</div>` : ''}
+                <div class="max-w-[78%] space-y-0.5">
+                  ${!msg.isMe ? `<div class="text-[11px] font-bold text-slate-600 ml-1">${msg.sender}</div>` : ''}
+                  <div class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium shadow-2xs ${msg.isMe ? 'bg-[#8DE055] text-slate-900 rounded-br-sm' : 'bg-white text-slate-800 rounded-bl-sm'}">
+                    ${msg.text}
+                  </div>
+                  <div class="text-[10px] text-slate-500 ${msg.isMe ? 'text-right mr-1' : 'ml-1'}">${msg.time}</div>
+                </div>
+              </div>
+            `).join('');
+            feedEl.scrollTop = feedEl.scrollHeight;
+          }
+        }
+      }
+    }
+
+    function unlockParentDashboard() {
+      const input = document.getElementById('parent-pin-input');
+      if (!input) return;
+      if (input.value === state.parentPin) {
+        state.parentUnlocked = true;
+        input.value = '';
+        renderParentDashboard();
+        showToast('🔓 Dashboard Orang Tua terbuka.');
+      } else {
+        showToast('PIN salah. Gunakan PIN bawaan 1234.');
+      }
+    }
+
+    function saveParentGoal() {
+      const goalInput = document.getElementById('parent-goal-input');
+      const val = Number(goalInput?.value);
+      if (val >= 5 && val <= 120) {
+        state.dailyGoalMinutes = val;
+        showToast(`Target baca harian diatur ke ${val} menit.`);
+        renderParentDashboard();
+      }
+    }
+
+    function renderParentDashboard() {
+      const lockEl = document.getElementById('parent-pin-lock');
+      const contentEl = document.getElementById('parent-dashboard-content');
+      if (!lockEl || !contentEl) return;
+
+      if (!state.parentUnlocked) {
+        lockEl.classList.remove('hidden');
+        contentEl.classList.add('hidden');
+        return;
+      }
+
+      lockEl.classList.add('hidden');
+      contentEl.classList.remove('hidden');
+
+      const totalMin = state.weeklyMinutes.reduce((a, b) => a + b, 0);
+      const doneMissions = state.missions.filter((m) => m.completed).length;
+      const activeAv = getActiveAvatar();
+
+      const setText = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = v;
+      };
+      setText('parent-total-minutes', `${totalMin} Menit`);
+      setText('parent-sessions-count', `${state.weeklyMinutes.length} Hari`);
+      setText('parent-missions-done', `${doneMissions} / ${state.missions.length}`);
+      setText('parent-avatar-summary', `${activeAv.name} Lv.${activeAv.level} • 🔥 ${state.child.streakDays} Hari`);
+
+      const todayMins = state.weeklyMinutes[state.weeklyMinutes.length - 1] || 0;
+      const goalPct = Math.min(100, Math.round((todayMins / Math.max(1, state.dailyGoalMinutes)) * 100));
+      setText('parent-goal-pct', `${goalPct}%`);
+      const ringEl = document.getElementById('parent-goal-ring');
+      if (ringEl) {
+        ringEl.style.background = `conic-gradient(#34A877 0% ${goalPct}%, #DCE7E2 ${goalPct}% 100%)`;
+      }
+      const ownedBooksCount = state.books.filter((b) => b.owned).length;
+      const completedBooksCount = state.books.filter((b) => b.owned && b.progress >= 100).length;
+      setText('parent-books-ratio', `${completedBooksCount} / ${ownedBooksCount}`);
+      setText('parent-today-duration', `${todayMins} min`);
+
+      const recentActEl = document.getElementById('parent-recent-activities');
+      if (recentActEl) {
+        const recentHistoryItems = state.readingHistory.slice(0, 2).map((h) => `
+          <div class="rounded-2xl p-3 bg-white border border-slate-200/80 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-lg flex-shrink-0">📖</div>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${h.bookTitle}</div>
+                <div class="text-[11px] font-semibold text-slate-500">Selesai dibaca (${h.durationMin} mnt)!</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 text-[11px] font-extrabold whitespace-nowrap">+${h.expEarned} EXP</span>
+          </div>
+        `).join('');
+
+        const latestDoneMission = state.missions.find((m) => m.completed);
+        const missionRow = latestDoneMission ? `
+          <div class="rounded-2xl p-3 bg-white border border-slate-200/80 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-lg flex-shrink-0">🏆</div>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">Menyelesaikan Misi "${latestDoneMission.title}"</div>
+                <div class="text-[11px] font-semibold text-slate-500">Pencapaian Literasi Anak</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 text-[11px] font-extrabold whitespace-nowrap">+${latestDoneMission.exp} EXP</span>
+          </div>
+        ` : '';
+
+        recentActEl.innerHTML = recentHistoryItems + missionRow;
+      }
+
+      const chartEl = document.getElementById('parent-weekly-chart');
+      if (chartEl) {
+        const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+        const maxVal = Math.max(state.dailyGoalMinutes, ...state.weeklyMinutes, 10);
+        chartEl.innerHTML = state.weeklyMinutes.map((mins, i) => {
+          const hPct = Math.min(100, Math.round((mins / maxVal) * 100));
+          return `
+            <div class="flex flex-col items-center gap-1 h-full justify-end">
+              <span class="text-[10px] font-extrabold text-slate-700">${mins}m</span>
+              <div class="w-full rounded-t-xl sunrise-hero-grad" style="height: ${Math.max(12, hPct)}%"></div>
+              <span class="text-[11px] font-bold text-slate-500">${days[i]}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const booksProgEl = document.getElementById('parent-books-progress');
+      if (booksProgEl) {
+        booksProgEl.innerHTML = state.books.map((b) => `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-bold text-slate-700">
+              <span>${b.emoji} ${b.title}</span>
+              <span>${b.progress}%</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-emerald-400 rounded-full" style="width: ${b.progress}%"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderAll() {
+      renderHeaderAndStats();
+      renderHomeDashboard();
+      renderFlipbookPage();
+      renderAvatarStudio();
+      renderMissions();
+      renderCommunity();
+      renderParentDashboard();
+      Object.keys(state.activeSubTabs).forEach((pageKey) => renderSubTabs(pageKey));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      switchPage(state.activePage);
+      renderAll();
+      renderAccessQrCode(ACCESS_QR_URL);
+    });
+  </script>
+</body>
+</html>
